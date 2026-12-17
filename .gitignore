@@ -3,3 +3,4 @@ dist
 out
 # third-party reference reels stay local (not ours to redistribute)
 reference/*.mp4
+__pycache__/
