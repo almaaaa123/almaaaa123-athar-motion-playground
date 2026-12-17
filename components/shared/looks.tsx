@@ -63,7 +63,7 @@ export const getLook = (id?: string): Look => LOOKS[(id as LookId) in LOOKS ? (i
 /* ------------------------------------------------------------------ */
 
 /** Stylised glowing tree (the Athar motif). Deterministic branching, drawn as strokes. */
-const Tree: React.FC<{x: number; y: number; h: number; color: string; glow: number; leaves?: boolean}> = ({x, y, h, color, glow, leaves = true}) => {
+export const Tree: React.FC<{x: number; y: number; h: number; color: string; glow: number; leaves?: boolean}> = ({x, y, h, color, glow, leaves = true}) => {
   const paths: string[] = [];
   const tips: [number, number][] = [];
   const grow = (x0: number, y0: number, len: number, ang: number, depth: number, seed: number) => {
@@ -89,7 +89,7 @@ const Tree: React.FC<{x: number; y: number; h: number; color: string; glow: numb
   );
 };
 
-const Fireflies: React.FC<{n: number; color: string; top?: number; bottom?: number}> = ({n, color, top = 300, bottom = 1180}) => {
+export const Fireflies: React.FC<{n: number; color: string; top?: number; bottom?: number}> = ({n, color, top = 300, bottom = 1180}) => {
   const f = useCurrentFrame();
   return (
     <svg width={720} height={1280} style={{position: 'absolute'}}>
@@ -104,7 +104,7 @@ const Fireflies: React.FC<{n: number; color: string; top?: number; bottom?: numb
   );
 };
 
-const StarField: React.FC<{n: number; color: string; maxY: number; fade?: boolean}> = ({n, color, maxY, fade}) => {
+export const StarField: React.FC<{n: number; color: string; maxY: number; fade?: boolean}> = ({n, color, maxY, fade}) => {
   const f = useCurrentFrame();
   return (
     <svg width={720} height={1280} style={{position: 'absolute'}}>
@@ -117,7 +117,7 @@ const StarField: React.FC<{n: number; color: string; maxY: number; fade?: boolea
   );
 };
 
-const Crescent: React.FC<{x: number; y: number; r: number; color: string}> = ({x, y, r, color}) => (
+export const Crescent: React.FC<{x: number; y: number; r: number; color: string}> = ({x, y, r, color}) => (
   <svg width={720} height={1280} style={{position: 'absolute'}}>
     <defs>
       <mask id="lkcres"><rect width={720} height={1280} fill="black" /><circle cx={x} cy={y} r={r} fill="white" /><circle cx={x + r * 0.42} cy={y - r * 0.3} r={r * 0.86} fill="black" /></mask>

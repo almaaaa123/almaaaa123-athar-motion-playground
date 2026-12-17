@@ -221,13 +221,13 @@ export const Walker: React.FC<{x: number; y: number; s?: number; o?: number}> = 
 
 // ---------- UI ----------
 /** Small spaced mono label pill. `strike` 0..1 draws a red line through it. */
-export const Tag: React.FC<{text: string; x: number; y: number; t: number; st: Stage; color?: string; strike?: number; border?: string}> = ({
-  text, x, y, t, st, color, strike = 0, border,
+export const Tag: React.FC<{text: string; x: number; y: number; t: number; st: Stage; color?: string; strike?: number; border?: string; fs?: number}> = ({
+  text, x, y, t, st, color, strike = 0, border, fs = 15,
 }) => (
   t <= 0 ? null : (
     <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.86 + 0.14 * t})`, opacity: Math.min(1, t * 1.4)}}>
-      <div style={{position: 'relative', background: st.tagBg, border: `1.5px solid ${border ?? st.tagBorder}`, borderRadius: 22, padding: '6px 15px 5px',
-        fontFamily: st.mono, fontWeight: 700, fontSize: 15, letterSpacing: '0.18em', color: strike > 0 ? mixColor(color ?? '#ffffff', st.red, Math.min(1, strike)) : color ?? st.text, whiteSpace: 'nowrap'}}>
+      <div style={{position: 'relative', background: st.tagBg, border: `1.5px solid ${border ?? st.tagBorder}`, borderRadius: 22 * fs / 15, padding: `${6 * fs / 15}px ${15 * fs / 15}px ${5 * fs / 15}px`,
+        fontFamily: st.mono, fontWeight: 700, fontSize: fs, letterSpacing: '0.18em', color: strike > 0 ? mixColor(color ?? '#ffffff', st.red, Math.min(1, strike)) : color ?? st.text, whiteSpace: 'nowrap'}}>
         {text}
         {strike > 0 && <div style={{position: 'absolute', left: 12, top: '50%', height: 2.5, width: `calc((100% - 24px) * ${strike})`, background: st.red, borderRadius: 2}} />}
       </div>

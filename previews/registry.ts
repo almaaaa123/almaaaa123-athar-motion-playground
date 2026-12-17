@@ -8,6 +8,7 @@ import {Motion05, motion05Defaults, motion05Meta, motion05Looks} from '../compon
 import {Motion06, motion06Defaults, motion06Meta, motion06Looks} from '../components/Motion06';
 import {Motion07, motion07Defaults, motion07Meta, motion07Looks} from '../components/Motion07';
 import {Motion08, motion08Defaults, motion08Meta, motion08Looks} from '../components/Motion08';
+import {Ramadan01, ramadan01Defaults, ramadan01Meta, ramadan01Looks} from '../components/Ramadan01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -18,7 +19,8 @@ export type Field = {key: string; label: string; kind: 'text' | 'textarea' | 'co
 
 export type Entry = {
   meta: {id: string; title: string; durationInFrames: number; fps: number; width: number; height: number;
-    reference: {reel: string; file: string; start: number; end: number}; beats: Record<string, unknown>};
+    /** the reel this recreates; absent for our own reels */
+    reference?: {reel: string; file: string; start: number; end: number}; beats: Record<string, unknown>};
   component: React.FC<any>;
   defaults: Record<string, string | number>;
   looks: Partial<Record<LookId, Record<string, string | number>>>;
@@ -132,6 +134,23 @@ export const MOTIONS: Entry[] = [
       {key: 'bubble', label: 'Bubble', kind: 'text'},
       {key: 'tagNew', label: 'New-path tag', kind: 'text'},
       {key: 'tagOld', label: 'Closing tag', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: ramadan01Meta, component: Ramadan01, defaults: ramadan01Defaults, looks: ramadan01Looks, onlyLooks: ['athar-night'],
+    technique: 'Our first Athar reel from the reel D techniques: past Ramadans that never reach the tree (05), goals that pile up and the iftar worry struck out (07), a dive into the light where the route is already planned (06), 30 nights of glowing footprints wearing in (08), the bubble flip "Maybe next year." → "This Ramadan." (07), then one CTA.',
+    fields: [
+      {key: 'lines', label: 'Captions (one per line)', kind: 'textarea'},
+      {key: 'years', label: 'Past Ramadans (comma separated)', kind: 'text'},
+      {key: 'thisYear', label: 'This Ramadan', kind: 'text'},
+      {key: 'daysLeft', label: 'Days to Ramadan', kind: 'number', min: 0, max: 400},
+      {key: 'goals', label: 'Goal pills (last is struck)', kind: 'text'},
+      {key: 'stops', label: 'Route stops', kind: 'text'},
+      {key: 'bubbleFrom', label: 'Bubble before', kind: 'text'},
+      {key: 'bubbleTo', label: 'Bubble after', kind: 'text'},
+      {key: 'keyword', label: 'Comment keyword', kind: 'text'},
+      {key: 'brand', label: 'Brand line', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },

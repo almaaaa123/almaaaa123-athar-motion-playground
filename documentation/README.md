@@ -10,6 +10,7 @@
 | [Motion06.md](Motion06.md) | Reel D: zoom into the picture + one walk |
 | [Motion07.md](Motion07.md) | Reel D: labels that correct themselves (tag strike, bubble flip) |
 | [Motion08.md](Motion08.md) | Reel D: new path, old path closes |
+| [Ramadan01.md](Ramadan01.md) | Our first Athar reel: the Ramadan teaser built from Motions 05–08 |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |
 | [IMPROVEMENTS.md](IMPROVEMENTS.md) | Remaining gaps, workflow upgrades, design principles |
 

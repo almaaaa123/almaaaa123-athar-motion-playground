@@ -10,7 +10,7 @@ type Compare = 'off' | 'side' | 'wipe' | 'overlay';
 const hot = (window as any).claude?.hot;
 
 // Frame used for each sidebar thumbnail
-const THUMB = [60, 45, 140, 70, 300, 92, 50, 150];
+const THUMB = [60, 45, 140, 70, 300, 92, 50, 150, 560];
 
 export const App: React.FC = () => {
   const [sel, setSel] = useState(0);
@@ -48,7 +48,9 @@ export const App: React.FC = () => {
     }).catch(() => {}));
   }, []);
 
-  const refUrl = refs[m.meta.reference.reel];
+  const ref = m.meta.reference ?? {reel: '', file: '', start: 0, end: 0}; // our own reels have no reference
+  const cmp: Compare = m.meta.reference ? compare : 'off';
+  const refUrl = refs[ref.reel];
 
   // Player ↔ reference video sync
   useEffect(() => {
@@ -59,7 +61,7 @@ export const App: React.FC = () => {
       setFrame(f);
       const v = video.current;
       if (!v) return;
-      const t = m.meta.reference.start + f / m.meta.fps;
+      const t = ref.start + f / m.meta.fps;
       if (v.paused || Math.abs(v.currentTime - t) > 0.12) v.currentTime = t;
     };
     const onPlay = () => { setPlaying(true); video.current?.play().catch(() => {}); };
@@ -84,7 +86,7 @@ export const App: React.FC = () => {
 
   const loadRef = (file?: File) => {
     if (!file) return;
-    setRefs((x) => ({...x, [m.meta.reference.reel]: URL.createObjectURL(file)}));
+    setRefs((x) => ({...x, [ref.reel]: URL.createObjectURL(file)}));
     if (compare === 'off') setCompare('side');
   };
 
@@ -108,10 +110,10 @@ export const App: React.FC = () => {
   );
   const refEl = (cls: string, style?: React.CSSProperties) => refUrl
     ? <video ref={video} className={cls} src={refUrl} muted playsInline preload="auto" style={style}
-        onLoadedMetadata={(e) => { e.currentTarget.currentTime = m.meta.reference.start + frame / m.meta.fps; }} />
+        onLoadedMetadata={(e) => { e.currentTarget.currentTime = ref.start + frame / m.meta.fps; }} />
     : <div className={cls + ' empty'} style={style}>
-        <p>Reference reel {m.meta.reference.reel} not loaded</p>
-        <label className="btn">Load reel {m.meta.reference.reel} (.mp4)<input type="file" accept="video/*" hidden onChange={(e) => loadRef(e.target.files?.[0])} /></label>
+        <p>Reference reel {ref.reel} not loaded</p>
+        <label className="btn">Load reel {ref.reel} (.mp4)<input type="file" accept="video/*" hidden onChange={(e) => loadRef(e.target.files?.[0])} /></label>
       </div>;
 
   return (
@@ -137,7 +139,7 @@ export const App: React.FC = () => {
           <button key={x.meta.id} className={i === sel ? 'item on' : 'item'} onClick={() => select(i)} aria-pressed={i === sel}>
             <Thumbnail component={x.component} inputProps={props[i]} frameToDisplay={THUMB[i]} durationInFrames={x.meta.durationInFrames}
               fps={x.meta.fps} compositionWidth={x.meta.width} compositionHeight={x.meta.height} style={{width: 54, aspectRatio: '9 / 16', borderRadius: 5}} />
-            <span><b>{String(i + 1).padStart(2, '0')} · {x.meta.title}</b><small>Reel {x.meta.reference.reel}, {x.meta.reference.start.toFixed(2)}–{x.meta.reference.end.toFixed(2)} s</small></span>
+            <span><b>{String(i + 1).padStart(2, '0')} · {x.meta.title}</b><small>{x.meta.reference ? `Reel ${x.meta.reference.reel}, ${x.meta.reference.start.toFixed(2)}–${x.meta.reference.end.toFixed(2)} s` : `Athar reel · ${(x.meta.durationInFrames / x.meta.fps).toFixed(0)} s`}</small></span>
           </button>
         ))}
       </nav>
@@ -171,7 +173,7 @@ export const App: React.FC = () => {
           <span className="fc">frame {String(frame).padStart(3, '0')} / {dur - 1}</span>
         </div>
 
-        <div className="bar">
+        {m.meta.reference && <div className="bar">
           <span className="lbl">Compare with reference</span>
           {(['off', 'side', 'wipe', 'overlay'] as Compare[]).map((c) => (
             <button key={c} className={compare === c ? 'chip on' : 'chip'} onClick={() => setCompare(c)}>
@@ -179,20 +181,20 @@ export const App: React.FC = () => {
             </button>
           ))}
           {compare === 'wipe' && <label className="speed">Wipe <input type="range" min={0} max={100} value={wipe} onChange={(e) => setWipe(+e.target.value)} /></label>}
-          {compare !== 'off' && <label className="btn small">{refUrl ? 'Replace' : 'Load'} reel {m.meta.reference.reel}<input type="file" accept="video/*" hidden onChange={(e) => loadRef(e.target.files?.[0])} /></label>}
-        </div>
+          {compare !== 'off' && <label className="btn small">{refUrl ? 'Replace' : 'Load'} reel {ref.reel}<input type="file" accept="video/*" hidden onChange={(e) => loadRef(e.target.files?.[0])} /></label>}
+        </div>}
 
-        <div className={'view ' + compare}>
-          {compare === 'off' && <div className="pane">{playerEl}</div>}
-          {compare === 'side' && <>
+        <div className={'view ' + cmp}>
+          {cmp === 'off' && <div className="pane">{playerEl}</div>}
+          {cmp === 'side' && <>
             <div className="pane"><div className="tag">Recreation</div>{playerEl}</div>
-            <div className="pane"><div className="tag">Reference · reel {m.meta.reference.reel} @ {(m.meta.reference.start + frame / 30).toFixed(2)} s</div>{refEl('ref')}</div>
+            <div className="pane"><div className="tag">Reference · reel {ref.reel} @ {(ref.start + frame / 30).toFixed(2)} s</div>{refEl('ref')}</div>
           </>}
-          {(compare === 'wipe' || compare === 'overlay') && (
+          {(cmp === 'wipe' || cmp === 'overlay') && (
             <div className="pane stack">
               {playerEl}
-              {refEl('ref over', compare === 'wipe' ? {clipPath: `inset(0 ${100 - wipe}% 0 0)`} : {opacity: 0.5})}
-              {compare === 'wipe' && refUrl && <div className="seam" style={{left: `${wipe}%`}} />}
+              {refEl('ref over', cmp === 'wipe' ? {clipPath: `inset(0 ${100 - wipe}% 0 0)`} : {opacity: 0.5})}
+              {cmp === 'wipe' && refUrl && <div className="seam" style={{left: `${wipe}%`}} />}
             </div>
           )}
         </div>
