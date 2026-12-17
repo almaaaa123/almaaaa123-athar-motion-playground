@@ -1,13 +1,16 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Player, PlayerRef, Thumbnail} from '@remotion/player';
-import {MOTIONS, Entry, LOOKS, LOOK_IDS, LookId, propsFor} from '../previews/registry';
+import {MOTIONS, Entry, LOOKS, LOOK_IDS, LookId, looksOf, propsFor} from '../previews/registry';
+
+/** Motions 05–08 exist only in the reference and Athar Night looks; other looks fall back to Athar Night for them. */
+const lookFor = (x: Entry, l: LookId): LookId => (looksOf(x).includes(l) ? l : 'athar-night');
 
 type Props = Record<string, string | number>;
 type Compare = 'off' | 'side' | 'wipe' | 'overlay';
 const hot = (window as any).claude?.hot;
 
 // Frame used for each sidebar thumbnail
-const THUMB = [60, 45, 140, 70];
+const THUMB = [60, 45, 140, 70, 300, 92, 50, 150];
 
 export const App: React.FC = () => {
   const [sel, setSel] = useState(0);
@@ -40,7 +43,7 @@ export const App: React.FC = () => {
   // dev server: reference clips in /reference are picked up automatically
   useEffect(() => {
     if (!(import.meta as any).env?.DEV) return;
-    ['A', 'B', 'C'].forEach((r) => fetch(`/reference/${r}.mp4`, {method: 'HEAD'}).then((res) => {
+    ['A', 'B', 'C', 'D'].forEach((r) => fetch(`/reference/${r}.mp4`, {method: 'HEAD'}).then((res) => {
       if (res.ok && (res.headers.get('content-type') || '').includes('video')) setRefs((x) => ({...x, [r]: x[r] || `/reference/${r}.mp4`}));
     }).catch(() => {}));
   }, []);
@@ -73,7 +76,7 @@ export const App: React.FC = () => {
   // switching look applies that look's preset to every motion (text you typed stays unless the preset sets it)
   const applyLook = (l: LookId) => {
     setLook(l);
-    setProps((all) => all.map((p, i) => ({...p, ...(MOTIONS[i].looks[l] ?? {}), look: l})));
+    setProps((all) => all.map((p, i) => { const lk = lookFor(MOTIONS[i], l); return {...p, ...(MOTIONS[i].looks[lk] ?? {}), look: lk}; }));
   };
   const set = (k: string, v: string | number) => setProps((all) => all.map((p, i) => (i === sel ? {...p, [k]: v} : p)));
   const replay = () => { player.current?.seekTo(0); player.current?.play(); };
@@ -85,7 +88,17 @@ export const App: React.FC = () => {
     if (compare === 'off') setCompare('side');
   };
 
-  const beats = useMemo(() => Object.entries(m.meta.beats), [m]);
+  const beats = useMemo(() => Object.entries(m.meta.beats as Record<string, unknown>).flatMap(([k, v]): [string, unknown][] => {
+    // caption lines ({at: word frames, out}) get one row each; [frame, value] keyframe lists show their frames
+    if (Array.isArray(v) && v.length && typeof v[0] === 'object' && v[0] && 'at' in (v[0] as object))
+      return (v as {at: number | number[]; out?: number}[]).map((l, i) => {
+        const at = Array.isArray(l.at) ? l.at.filter((n, j, a) => j === 0 || n !== a[j - 1]) : [l.at];
+        const tail = l.out === undefined ? [] : [l.out >= 999 ? 'end' : `out ${l.out}`];
+        return [`${k === 'lines' ? 'line' : k} ${i + 1}`, [...at, ...tail]];
+      });
+    if (Array.isArray(v) && Array.isArray(v[0])) return [[k, (v as number[][]).map((kv) => kv[0])]];
+    return [[k, v]];
+  }), [m]);
   const dur = m.meta.durationInFrames;
   const playerEl = (
     <Player ref={player} component={m.component} inputProps={props[sel]} durationInFrames={dur} fps={m.meta.fps}
@@ -105,7 +118,7 @@ export const App: React.FC = () => {
     <div className="app">
       <header>
         <h1>Motion graphics playground</h1>
-        <p>Phase 1: four techniques rebuilt from three reference reels. Phase 2: your chosen look is Athar Night in emerald, with your host only in exercise scenes (Motion 04). The other looks stay here for comparison.</p>
+        <p>Phase 1: four techniques rebuilt from three reference reels. Phase 2: your chosen look is Athar Night in emerald, with your host only in exercise scenes (Motion 04). Motions 05–08: four techniques from reel D (the path-through-grass reel), as a study and in Athar Night. The other looks stay here for comparison.</p>
         <div className="bar looks" role="group" aria-label="Look">
           <span className="lbl">Look</span>
           {LOOK_IDS.map((l) => (
@@ -116,6 +129,7 @@ export const App: React.FC = () => {
           <button className={view === 'board' ? 'chip on' : 'chip'} onClick={() => { player.current?.pause(); setView('board'); }}>Style board</button>
         </div>
         <p className="looknote">{LOOKS[look].note}</p>
+        {!looksOf(m).includes(look) && <p className="looknote">Motion {String(sel + 1).padStart(2, '0')} is only built in Reference and Athar Night, so it shows in Athar Night here.</p>}
       </header>
 
       <nav className="list" aria-label="Animations">
@@ -134,7 +148,7 @@ export const App: React.FC = () => {
             <section key={l} className={l === look ? 'row on' : 'row'}>
               <h2>{LOOKS[l].name}<small>{LOOKS[l].note}</small></h2>
               <div className="cells">
-                {MOTIONS.map((x, i) => (
+                {MOTIONS.map((x, i) => looksOf(x).includes(l) && (
                   <button key={x.meta.id} className="cell" onClick={() => { applyLook(l); select(i); setView('player'); }} aria-label={`${x.meta.title}, ${LOOKS[l].name}`}>
                     <Thumbnail component={x.component} inputProps={{...propsFor(x, l), ...pickText(props[i], x, l)}} frameToDisplay={THUMB[i]}
                       durationInFrames={x.meta.durationInFrames} fps={x.meta.fps} compositionWidth={x.meta.width} compositionHeight={x.meta.height}
@@ -201,7 +215,7 @@ export const App: React.FC = () => {
             </div>
           );
         })}
-        <button className="btn" onClick={() => setProps((all) => all.map((p, i) => (i === sel ? propsFor(MOTIONS[i], look) : p)))}>Reset to {LOOKS[look].name} values</button>
+        <button className="btn" onClick={() => setProps((all) => all.map((p, i) => (i === sel ? propsFor(MOTIONS[i], lookFor(MOTIONS[i], look)) : p)))}>Reset to {LOOKS[lookFor(m, look)].name} values</button>
 
         <h2>Timing (frames @ 30 fps)</h2>
         <table className="beats">

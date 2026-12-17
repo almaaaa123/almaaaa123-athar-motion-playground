@@ -6,6 +6,10 @@
 | [Motion02.md](Motion02.md) | Layered icon build + tip hand-off |
 | [Motion03.md](Motion03.md) | Light-point convergence transition |
 | [Motion04.md](Motion04.md) | Karaoke caption bar, calendar counter, label pills |
+| [Motion05.md](Motion05.md) | Reel D: repetition path + counter |
+| [Motion06.md](Motion06.md) | Reel D: zoom into the picture + one walk |
+| [Motion07.md](Motion07.md) | Reel D: labels that correct themselves (tag strike, bubble flip) |
+| [Motion08.md](Motion08.md) | Reel D: new path, old path closes |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |
 | [IMPROVEMENTS.md](IMPROVEMENTS.md) | Remaining gaps, workflow upgrades, design principles |
 

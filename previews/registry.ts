@@ -4,6 +4,10 @@ import {Motion01, motion01Defaults, motion01Meta, motion01Looks} from '../compon
 import {Motion02, motion02Defaults, motion02Meta, motion02Looks} from '../components/Motion02';
 import {Motion03, motion03Defaults, motion03Meta, motion03Looks} from '../components/Motion03';
 import {Motion04, motion04Defaults, motion04Meta, motion04Looks} from '../components/Motion04';
+import {Motion05, motion05Defaults, motion05Meta, motion05Looks} from '../components/Motion05';
+import {Motion06, motion06Defaults, motion06Meta, motion06Looks} from '../components/Motion06';
+import {Motion07, motion07Defaults, motion07Meta, motion07Looks} from '../components/Motion07';
+import {Motion08, motion08Defaults, motion08Meta, motion08Looks} from '../components/Motion08';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -20,6 +24,8 @@ export type Entry = {
   looks: Partial<Record<LookId, Record<string, string | number>>>;
   fields: Field[];
   technique: string;
+  /** looks this motion is built for (default: all). Reel D motions: reference + emerald night only. */
+  onlyLooks?: LookId[];
 };
 
 export const MOTIONS: Entry[] = [
@@ -87,7 +93,52 @@ export const MOTIONS: Entry[] = [
       {key: 'calHeader', label: 'Calendar header', kind: 'color'},
     ],
   },
+  {
+    meta: motion05Meta, component: Motion05, defaults: motion05Defaults, looks: motion05Looks, onlyLooks: ['reference', 'athar-night'],
+    technique: 'One path, walked again and again: each pass wears it deeper while a ×N counter makes the repetition visible; a tag under the counter names each stage.',
+    fields: [
+      {key: 'lines', label: 'Captions (one per line, *key word*, / = line break)', kind: 'textarea'},
+      {key: 'tags', label: 'Tags (comma list: 5 stages)', kind: 'text'},
+      {key: 'peak', label: 'Peak count', kind: 'number', min: 20, max: 999},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: motion06Meta, component: Motion06, defaults: motion06Defaults, looks: motion06Looks, onlyLooks: ['reference', 'athar-night'],
+    technique: 'No new scene: the camera pushes into the same picture (blur, land, settle) and the idea continues at a bigger scale; one walk leaves a trail that almost vanishes.',
+    fields: [
+      {key: 'lines', label: 'Captions (one per line)', kind: 'textarea'},
+      {key: 'tag', label: 'Tag', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: motion07Meta, component: Motion07, defaults: motion07Defaults, looks: motion07Looks, onlyLooks: ['reference', 'athar-night'],
+    technique: 'Emphasis by correction: a tag is struck through and replaced, and a speech bubble squashes flat and reopens with one word changed.',
+    fields: [
+      {key: 'linesA', label: 'Shot A captions (one per line)', kind: 'textarea'},
+      {key: 'tags', label: 'Tags (first, struck, correction)', kind: 'text'},
+      {key: 'linesB', label: 'Shot B captions (one per line)', kind: 'textarea'},
+      {key: 'bubbleFrom', label: 'Bubble before', kind: 'text'},
+      {key: 'bubbleTo', label: 'Bubble after', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: motion08Meta, component: Motion08, defaults: motion08Defaults, looks: motion08Looks, onlyLooks: ['reference', 'athar-night'],
+    technique: 'The way out, drawn: the old path gets an ✗, a new branch is walked twice and wears in, and the old branch dims and narrows.',
+    fields: [
+      {key: 'lines', label: 'Captions (one per line)', kind: 'textarea'},
+      {key: 'bubble', label: 'Bubble', kind: 'text'},
+      {key: 'tagNew', label: 'New-path tag', kind: 'text'},
+      {key: 'tagOld', label: 'Closing tag', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
 ];
+
+/** Looks a motion supports. */
+export const looksOf = (m: Entry) => m.onlyLooks ?? LOOK_IDS;
 
 /** Props for a motion in a given look: defaults → look preset (structure + colours). */
 export const propsFor = (m: Entry, look: LookId) => ({...m.defaults, ...(m.looks[look] ?? {}), look});

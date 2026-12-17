@@ -38,3 +38,12 @@ export const FONT2 = {
   dmMono: dmMono('normal', {weights: ['400', '500'], subsets: ['latin', 'latin-ext']}).fontFamily,
   caveat: caveat('normal', {weights: ['600', '700'], subsets: ['latin', 'latin-ext']}).fontFamily,
 };
+
+// ---- Reel D (path / repetition reel) ----
+import {loadFont as ebGaramond} from '@remotion/google-fonts/EBGaramond';
+
+export const FONT3 = {
+  // Reel D captions: old-style serif, semibold roman + italic for the gold key word
+  garamond: ebGaramond('normal', {weights: ['500', '600'], subsets: ['latin', 'latin-ext']}).fontFamily,
+  garamondItalic: ebGaramond('italic', {weights: ['500', '600'], subsets: ['latin', 'latin-ext']}).fontFamily,
+};

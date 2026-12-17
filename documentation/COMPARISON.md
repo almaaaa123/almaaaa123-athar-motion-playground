@@ -52,3 +52,51 @@ In the playground: choose **Side by side**, **Wipe** or **Onion skin** and load 
 | Pill drop shadow, caption text shadow | subtle | subtle | ✔ |
 
 **Legend:** ✔ matches · ~ close, visible on careful inspection · ✗ not reproduced
+
+## Reel D (Motions 05–08)
+Reel D is not in the repository (third-party footage). Put it at `reference/D.mp4`, then rebuild a sheet with `tools/still.sh --bundle` and `tools/cmpd.sh Motion05 0 out.png 30 66 120 …` (arguments: composition, reel start in seconds, output, frames).
+
+### Motion 05: Repetition path + counter
+![m05](comparison/Motion05.png)
+
+| | Reference | Ours | Status |
+|---|---|---|---|
+| Counter values at f30 / 120 / 225 / 300 | ×1 / ×3 / ×320 / ×323 | same | ✔ |
+| Tags + strike + red asterisk timing | f102 / 174 / 291 | same | ✔ |
+| Caption word beats | measured | about 0.1 s early on purpose | ✔ |
+| Path colour | pale straw, slight glow | close (glow lowered to 0.3) | ✔ |
+| Dot size and glow | slightly bigger | a little smaller | ~ |
+| Pill font size | slightly larger | a little smaller | ~ |
+
+### Motion 06: Zoom + one walk
+![m06](comparison/Motion06.png)
+
+| | Reference | Ours | Status |
+|---|---|---|---|
+| Dive into the circle | about 0.15 s, blurred | f0–4, blur 14 px | ✔ |
+| Field sharpens with "Picture a field" | about 10.85 s | f13 | ✔ |
+| Walker size, route and timing | big peg, bottom-left → top | scale 2, same curve | ✔ |
+| Trail strength | faint, mostly near the walker | faint along its whole length | ~ |
+
+### Motion 07: Labels that correct themselves
+![m07a](comparison/Motion07-shotA.png)
+![m07b](comparison/Motion07-shotB.png)
+
+| | Reference | Ours | Status |
+|---|---|---|---|
+| Eye closes, tags, strike, EASY | as measured | same frames | ✔ |
+| Neuron bursts at the path ends | large, bright | enlarged to match | ✔ |
+| Shot B blades | darker, defocused behind | darkened + 1.5 px blur | ✔ |
+| Shot B floor | lit wedge with light streaks | darker floor, finer streaks | ~ |
+| Bubble flip (squash → swap → open) | 7 f | 7 f | ✔ |
+
+### Motion 08: New path, old path closes
+![m08](comparison/Motion08.png)
+
+| | Reference | Ours | Status |
+|---|---|---|---|
+| Fork, ✗ position and size | — | matched (r 36) | ✔ |
+| Walk 1 → stop → new branch → second walk | as measured | same | ✔ |
+| Dashed route preview | gold dashes | same | ✔ |
+| Old branch closing | dims and narrows | dims and narrows | ✔ |
+| Bubble brightness after dimming | still fairly readable | dims a little more | ~ |
