@@ -1,9 +1,10 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, useCurrentFrame} from 'remotion';
 import {clamp, EASE, mixColor, pop, prog, rand} from '../shared/anim';
 import {Crescent, Fireflies, StarField, Tree} from '../shared/looks';
 import {Bubble, Cap, makePath, PathData, pointAt, Stage, stageFor, Tag, WornPath} from '../shared/paths';
 import {Ramadan01Props, ramadan01Meta} from './config';
+import voiceOver from './ramadan01-vo.mp3';
 
 const B = ramadan01Meta.beats;
 const TREE = {x: 360, y: 1000, h: 330};
@@ -173,6 +174,7 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
 
   return (
     <AbsoluteFill style={{background: '#021510'}}>
+      <Audio src={voiceOver} />
       {/* scene 1–2: the hill, footsteps that fade, goals that pile up */}
       {hill1O > 0 && (
         <AbsoluteFill style={{transform: `scale(${1 + 5 * dive})`, transformOrigin: `${TREE.x}px ${TREE.y - 140}px`, filter: `blur(${16 * dive}px)`}}>

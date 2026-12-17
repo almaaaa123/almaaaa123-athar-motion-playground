@@ -1,7 +1,7 @@
 # Ramadan 01: "This Ramadan can feel different"
 
 Our first Athar reel built from the reel D techniques. It is an app teaser in emerald Athar Night with a voice-over. There's no host, because there's no exercise.
-**Source:** `components/Ramadan01/` · 1095 frames (36.5 s) · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
+**Source:** `components/Ramadan01/` · 1140 frames (38 s), with voice-over · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
 
 ## Script (as approved, with the suggested ending + CTA)
 1. Every Ramadan, you tell yourself this will be the one where you become more intentional.
@@ -31,4 +31,6 @@ Our first Athar reel built from the reel D techniques. It is an app teaser in em
 - Visible progress: footsteps, then nights 1 → 30.
 - One CTA: Comment RAMADAN for early access. Persuasion stays honest: no fake numbers, no fake scarcity, no guilt.
 - Captions show only the spoken line, with key words in gold. Nothing important sits in the bottom 200 px or under the right-hand buttons.
-- Voice-over: the captions are paced for about 2.6 words/s. **There's no VO yet:** Kokoro isn't installed here. Use the agreed pronunciations for Ramadan (ɹˈɑmˌɑðˈɑːn), iftar (ɪftˈɑːr) and ibadah (ɪˈbɑːdə). When the VO exists, re-time `beats.lines` in `config.ts` to it.
+- Voice-over: Kokoro **af_heart**, one clip per caption line, using the agreed pronunciations from `tools/tts/arabic_ipa.py`: Ramadan ɹˈɑmˌɑðˈɑːn, iftar ɪftˈɑːr, ibadah ɪˈbɑːdə, Athar ˈɑːθɑr. It's cleaned with an 80 Hz high-pass and light compression, and normalised to about -15 LUFS (one pass, close to the -14 target). There's no music. "This Ramadan can feel different." is slower and softer.
+  - Regenerate: `python3 -I tools/tts/vo_ramadan01.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <outdir>`, then `python3 -I tools/tts/time_ramadan01.py <outdir> .`. The second step places the clips, re-times every caption word and the key beats (goals, strike, route, CTA) into `components/Ramadan01/vo.ts`, and writes `components/Ramadan01/ramadan01-vo.mp3`.
+  - The model files come from the kokoro-onnx GitHub releases and are not in the repo.
