@@ -1,13 +1,13 @@
 // Ramadan 01: "This Ramadan can feel different": an Athar app teaser built from the reel D techniques.
 // 05 repetition + counter → years that never reach the tree; 07 labels → goals stack up, iftar worry struck;
 // 06 zoom into the picture → a hedge maze, solved by one gold route; 08 new path wears in → 30 nights;
-// 07 bubble flip → "Maybe next year." → "This Ramadan."; then one CTA (Comment RAMADAN).
+// 07 bubble flip → "Maybe next year." → "This Ramadan."; then a slow, honest CTA: Comment RAMADAN for early access.
 // Timing is paced for a calm voice-over (~2.6 words/s) until the real VO exists; every beat lives here.
 import type {LookId} from '../shared/looks';
 
 export type Ramadan01Props = {
   look: LookId;
-  lines: string; // 10 captions, one per line (*accent*, / = new line)
+  lines: string; // 13 captions, one per line (*accent*, / = new line)
   years: string; // past Ramadans, comma separated (each walk fades before the tree)
   thisYear: string;
   daysLeft: number;
@@ -33,7 +33,9 @@ export const ramadan01Defaults: Ramadan01Props = {
     'without having to/*figure it all out* yourself.',
     'And actually leaving it/feeling like you/*made the most of it.*',
     '*This Ramadan*/can feel different.',
-    'Comment *RAMADAN*',
+    "I'm building *Athar*/for exactly this.",
+    "Comment *RAMADAN* and/I'll send you *early access*/before Ramadan starts.",
+    'One word. *That\'s it.*',
   ].join('\n'),
   years: '2023,2024,2025,2026',
   thisYear: '2027',
@@ -53,7 +55,7 @@ const L = (at: number[], out: number) => ({at, out});
 export const ramadan01Meta = {
   id: 'Ramadan01',
   title: 'Ramadan teaser: this Ramadan can feel different',
-  durationInFrames: 870,
+  durationInFrames: 1095,
   fps: 30,
   width: 720,
   height: 1280,
@@ -68,8 +70,10 @@ export const ramadan01Meta = {
       L([374, 380, 388, 395, 400], 424),
       L([428, 435, 441, 446, 452, 455, 459, 465], 504),
       L([512, 518, 526, 532, 540, 547, 552, 558, 564, 568, 573, 577], 640),
-      L([690, 697, 708, 713, 718], 756),
-      L([770, 780], 999),
+      L([690, 697, 708, 713, 718], 784),
+      L([800, 806, 814, 824, 829, 836], 878),
+      L([890, 898, 906, 912, 917, 922, 928, 934, 946, 952, 960], 1006),
+      L([1012, 1020, 1032, 1038], 9999),
     ],
     // scene 1: one walk per past year, each a little faster; it fades before the tree
     walks: [[2, 26], [30, 50], [54, 70], [74, 94]] as [number, number][],
@@ -96,13 +100,16 @@ export const ramadan01Meta = {
     wide: 648,
     bubble: 662,
     flip: 691, // squash 3f, swap, open 4f
-    bubbleOut: 748,
-    // scene 6: CTA
-    box: 786,
-    typing: [792, 812],
-    post: 818,
-    chip: 826,
-    brand: 836,
+    bubbleOut: 786, // "This Ramadan." holds ~3 s: a pause before any ask
+    // scene 6: CTA, slowed down (authority → reciprocity → low friction → real urgency → see it done)
+    box: 892, // comment box rises with "Comment"
+    typing: [900, 958], // R-A-M-A-D-A-N typed slowly, letter by letter
+    ready: 960, // Post turns gold and breathes until it is pressed
+    post: 1016, // pressed on "That's it"
+    posted: 1022, // the comment appears as posted…
+    heart: 1034, // …and gets a gold heart
+    chip: 972, // RAMADAN IN N DAYS on "before Ramadan starts"
+    brand: 1046,
   },
 };
 

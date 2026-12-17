@@ -167,7 +167,9 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
   const bubbleS = pop(f, B.bubble, 8, 1.1) * (1 - prog(f, B.bubbleOut, 8));
   const typed = p.keyword.slice(0, Math.round(interpolate(f, B.typing, [0, p.keyword.length], clamp)));
   const boxT = prog(f, B.box, 8);
-  const post = prog(f, B.post, 6);
+  const ready = prog(f, B.ready, 8);
+  const breathe = f >= B.ready && f < B.post ? 0.5 + 0.5 * Math.sin((f - B.ready) / 4.5) : 0;
+  const posted = prog(f, B.posted, 8);
 
   return (
     <AbsoluteFill style={{background: '#021510'}}>
@@ -254,19 +256,34 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
       {glow > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse 90% 70% at 50% 10%, #fff8e2 0%, #f2d58a 40%, rgba(232,191,104,0) 85%)', opacity: glow}} />}
       {wide && <Bubble text={bubbleText} x={360} y={560} s={bubbleS} st={st} squash={squash} w={330} fs={34} />}
       {wide && boxT > 0 && (
-        <div style={{position: 'absolute', left: 120, top: 486, width: 480, height: 66, opacity: boxT, transform: `translateY(${(1 - boxT) * 14}px)`,
+        <div style={{position: 'absolute', left: 120, top: 440, width: 480, height: 66, opacity: boxT, transform: `translateY(${(1 - boxT) * 14}px)`,
           borderRadius: 33, background: 'rgba(2,21,16,0.82)', border: '1.5px solid rgba(201,164,92,0.55)', display: 'flex', alignItems: 'center', padding: '0 10px 0 26px', boxSizing: 'border-box'}}>
-          <span style={{flex: 1, fontFamily: st.serif, fontWeight: 600, fontSize: 26, color: typed ? st.text : '#5f8f7c', letterSpacing: '0.04em'}}>
-            {typed || 'Add a comment…'}{f >= B.typing[0] && f < B.post && Math.floor(f / 8) % 2 === 0 ? <span style={{color: st.accent}}>|</span> : null}
+          <span style={{flex: 1, fontFamily: st.serif, fontWeight: 600, fontSize: 26, color: typed && f < B.post ? st.text : '#5f8f7c', letterSpacing: '0.06em'}}>
+            {f < B.post && typed ? typed : 'Add a comment…'}{f >= B.typing[0] && f < B.post && Math.floor(f / 8) % 2 === 0 ? <span style={{color: st.accent}}>|</span> : null}
           </span>
           <span style={{fontFamily: st.serif, fontWeight: 700, fontSize: 20, padding: '10px 18px', borderRadius: 22,
-            background: mixColor('#0b3a2a', st.accent, post), color: mixColor('#5f8f7c', '#021510', post), transform: `scale(${post > 0 ? pop(f, B.post, 6, 1.12) : 1})`}}>Post</span>
+            background: mixColor('#0b3a2a', st.accent, ready * (1 - 0.5 * posted)), color: mixColor('#5f8f7c', '#021510', ready * (1 - 0.5 * posted)),
+            boxShadow: f >= B.ready && f < B.post ? `0 0 ${10 + 8 * breathe}px rgba(232,191,104,${0.25 + 0.3 * breathe})` : 'none',
+            transform: `scale(${f >= B.post ? pop(f, B.post, 6, 0.86) : 1 + 0.05 * breathe})`}}>Post</span>
         </div>
       )}
-      {wide && <Tag text={`${p.keyword} IN ${p.daysLeft} DAYS`} x={360} y={606} t={prog(f, B.chip, 7)} st={st} color={st.accent} fs={19} />}
-      {wide && <Label st={st} text={p.brand} x={360} y={656} o={prog(f, B.brand, 10)} size={16} spacing="0.14em" />}
+      {wide && posted > 0 && (
+        <div style={{position: 'absolute', left: 132, top: 526, width: 456, display: 'flex', alignItems: 'center', gap: 14, opacity: posted, transform: `translateY(${(1 - posted) * -12}px)`}}>
+          <div style={{width: 40, height: 40, borderRadius: 20, border: `2px solid ${st.accent}`, background: 'radial-gradient(circle at 50% 38%, #f6e2a8 0 22%, #0b3a2a 24%)'}} />
+          <div style={{flex: 1}}>
+            <div style={{fontFamily: st.mono, fontSize: 13, letterSpacing: '0.12em', color: '#9fc7b4'}}>you · now</div>
+            <div style={{fontFamily: st.serif, fontWeight: 700, fontSize: 25, letterSpacing: '0.06em', color: st.text}}>{p.keyword}</div>
+          </div>
+          <svg width={30} height={28} viewBox="0 0 24 22" style={{transform: `scale(${f >= B.heart ? pop(f, B.heart, 8, 1.35) : 1})`}}>
+            <path d="M12 21 C5 15 1 11.5 1 7 C1 3.6 3.6 1 7 1 C9.2 1 11 2.2 12 4 C13 2.2 14.8 1 17 1 C20.4 1 23 3.6 23 7 C23 11.5 19 15 12 21Z"
+              fill={f >= B.heart ? st.accent : 'none'} stroke={f >= B.heart ? st.accent : '#5f8f7c'} strokeWidth={1.8} />
+          </svg>
+        </div>
+      )}
+      {wide && <Tag text={`${p.keyword} IN ${p.daysLeft} DAYS`} x={360} y={622} t={prog(f, B.chip, 7)} st={st} color={st.accent} fs={19} />}
+      {wide && <Label st={st} text={p.brand} x={360} y={664} o={prog(f, B.brand, 10)} size={16} spacing="0.14em" />}
 
-      {lines.map((t, i) => B.lines[i] && <Cap key={i} st={st} text={t} at={B.lines[i].at} out={B.lines[i].out} y={i === 10 ? 410 : 232} />)}
+      {lines.map((t, i) => B.lines[i] && <Cap key={i} st={st} text={t} at={B.lines[i].at} out={B.lines[i].out} y={232} />)}
     </AbsoluteFill>
   );
 };

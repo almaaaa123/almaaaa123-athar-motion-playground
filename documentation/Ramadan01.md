@@ -1,7 +1,7 @@
 # Ramadan 01: "This Ramadan can feel different"
 
 Our first Athar reel built from the reel D techniques. It is an app teaser in emerald Athar Night with a voice-over. There's no host, because there's no exercise.
-**Source:** `components/Ramadan01/` · 870 frames (29 s) · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
+**Source:** `components/Ramadan01/` · 1095 frames (36.5 s) · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
 
 ## Script (as approved, with the suggested ending + CTA)
 1. Every Ramadan, you tell yourself this will be the one where you become more intentional.
@@ -9,7 +9,9 @@ Our first Athar reel built from the reel D techniques. It is an app teaser in em
 3. But imagine going into Ramadan without having to figure it all out yourself.
 4. And actually leaving it feeling like you made the most of it.
 5. This Ramadan can feel different. *(It replaces the closing question: bridges are statements.)*
-6. Comment RAMADAN.
+6. I'm building Athar for exactly this.
+7. Comment RAMADAN and I'll send you early access before Ramadan starts.
+8. One word. That's it.
 
 ## Scenes
 | Frames | Line | Technique (from) | What happens |
@@ -18,13 +20,15 @@ Our first Athar reel built from the reel D techniques. It is an app teaser in em
 | 190–360 | 2 | Labels (07) | Goal pills drop in as they are said and stack up. Each one slows the new walk (the weight). **WHAT'S FOR IFTAR?** is struck through. |
 | 362–505 | 3 | Zoom into the picture (06) | A dive into the tree's light lands on a deep-emerald hedge maze. Faint footprints wander in and hit a dead end (f380–446). On "*figure it all out*" one gold route draws through the maze in a single stroke (f446–480), with stops SUHOOR · IBADAH · MOVE · IFTAR. Only the route and the footprints are bright. |
 | 512–640 | 4 | New path wears in (08) | Footprints walk the route through the maze and it wears in. Each stop gets a ✓ and the NIGHT counter fills 1 → 30. The light swells. |
-| 648–756 | 5 | Bubble flip (07) | Back at the tree, the trail now reaches it. "Maybe next year." squashes and flips to "This Ramadan." |
-| 770–869 | 6 | CTA | "Comment RAMADAN", a comment box types RAMADAN, Post lights up, chip **RAMADAN IN 53 DAYS**, brand line. |
+| 648–786 | 5 | Bubble flip (07) | Back at the tree, the trail now reaches it. "Maybe next year." squashes and flips to "This Ramadan.", then **holds about 3 s**: a pause before any ask. |
+| 800–878 | 6 | Authority + story | "I'm building *Athar* for exactly this." |
+| 890–1006 | 7 | Reciprocity + real urgency | The comment box rises and R-A-M-A-D-A-N types slowly. Post turns gold and breathes. On "before Ramadan starts" the chip **RAMADAN IN 53 DAYS** appears (a real date, not fake scarcity). |
+| 1012–1094 | 8 | Low friction + see it done | "One word. *That's it.*" Post is pressed, the comment appears as posted and gets a gold heart. Brand line, then hold on the tree. |
 
 ## Checklist (Athar video guide)
 - Identity + pain in frame 1: "Every Ramadan, you tell yourself…"
 - Number/date: the year counter + "IN 53 DAYS". **Update `daysLeft` on the day you post.** Ramadan 1448 is expected around 8 Feb 2027, depending on the moon sighting.
 - Visible progress: footsteps, then nights 1 → 30.
-- One CTA: Comment RAMADAN (the keyword appears 4×).
+- One CTA: Comment RAMADAN for early access. Persuasion stays honest: no fake numbers, no fake scarcity, no guilt.
 - Captions show only the spoken line, with key words in gold. Nothing important sits in the bottom 200 px or under the right-hand buttons.
 - Voice-over: the captions are paced for about 2.6 words/s. **There's no VO yet:** Kokoro isn't installed here. Use the agreed pronunciations for Ramadan (ɹˈɑmˌɑðˈɑːn), iftar (ɪftˈɑːr) and ibadah (ɪˈbɑːdə). When the VO exists, re-time `beats.lines` in `config.ts` to it.
