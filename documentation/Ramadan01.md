@@ -1,7 +1,7 @@
 # Ramadan 01: "This Ramadan can feel different"
 
 Our first Athar reel built from the reel D techniques. It is an app teaser in emerald Athar Night with a voice-over. There's no host, because there's no exercise.
-**Source:** `components/Ramadan01/` · 1140 frames (38 s), with voice-over · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
+**Source:** `components/Ramadan01/` · 1195 frames (≈40 s), with voice-over · render: `npx remotion render <bundle> Ramadan01-athar-night out/x.mp4 --scale=1.5` (1080×1920)
 
 ## Script (as approved, with the suggested ending + CTA)
 1. Every Ramadan, you tell yourself this will be the one where you become more intentional.
@@ -31,6 +31,6 @@ Our first Athar reel built from the reel D techniques. It is an app teaser in em
 - Visible progress: footsteps, then nights 1 → 30.
 - One CTA: Comment RAMADAN for early access. Persuasion stays honest: no fake numbers, no fake scarcity, no guilt.
 - Captions show only the spoken line, with key words in gold. Nothing important sits in the bottom 200 px or under the right-hand buttons.
-- Voice-over: Kokoro **af_heart**, one clip per caption line, using the agreed pronunciations from `tools/tts/arabic_ipa.py`: Ramadan ɹˈɑmˌɑðˈɑːn, iftar ɪftˈɑːr, ibadah ɪˈbɑːdə, Athar ˈɑːθɑr. It's cleaned with an 80 Hz high-pass and light compression, and normalised to about -15 LUFS (one pass, close to the -14 target). There's no music. "This Ramadan can feel different." is slower and softer.
-  - Regenerate: `python3 -I tools/tts/vo_ramadan01.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <outdir>`, then `python3 -I tools/tts/time_ramadan01.py <outdir> .`. The second step places the clips, re-times every caption word and the key beats (goals, strike, route, CTA) into `components/Ramadan01/vo.ts`, and writes `components/Ramadan01/ramadan01-vo.mp3`.
+- Voice-over follows the **reel voice setup**: "Homey Slipper" (a warm, mid-range American female voice, calm, not salesy). It's slightly slow and clear, statements only, timed to the on-screen words, with short pauses (≥0.25 s) between lines and louder for phones (about −13 LUFS). Homey Slipper isn't a Kokoro voice, so this cut uses **af_heart**, the closest match. Arabic words: ibadah ee-BAA-duh (iːbˈɑːdə), Ramadan Ramadaan (ɹˌɑmɑdˈɑːn), iftar iftaar (ɪftˈɑːr), Athar A-thar (ˈɑθɑr), all kept in `tools/tts/arabic_ipa.py`.
+  - Regenerate: `python3 -I tools/tts/vo_ramadan01.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <outdir>`, then `python3 -I tools/tts/time_ramadan01.py <outdir> .`. The second step places the clips, re-times every caption word and every scene beat from the goals on (goals, strike, dive, maze, walk, glow, bubble flip, CTA) plus the reel length into `components/Ramadan01/vo.ts`, and writes `components/Ramadan01/ramadan01-vo.mp3`.
   - The model files come from the kokoro-onnx GitHub releases and are not in the repo.

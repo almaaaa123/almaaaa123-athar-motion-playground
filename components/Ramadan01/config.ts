@@ -4,7 +4,7 @@
 // 07 bubble flip → "Maybe next year." → "This Ramadan."; then a slow, honest CTA: Comment RAMADAN for early access.
 // Voice-over: Kokoro af_heart (tools/tts). Captions and the key beats follow it via vo.ts; the other beats live here.
 import type {LookId} from '../shared/looks';
-import {VO_BEATS, VO_LINES} from './vo';
+import {VO_BEATS, VO_DURATION, VO_LINES} from './vo';
 
 export type Ramadan01Props = {
   look: LookId;
@@ -54,7 +54,7 @@ export const ramadan01Defaults: Ramadan01Props = {
 export const ramadan01Meta = {
   id: 'Ramadan01',
   title: 'Ramadan teaser: this Ramadan can feel different',
-  durationInFrames: 1140,
+  durationInFrames: VO_DURATION,
   fps: 30,
   width: 720,
   height: 1280,
@@ -68,23 +68,11 @@ export const ramadan01Meta = {
     counterOut: 186,
     // scene 2: goals drop in as they are said; each one slows the next walk
     walk5: 190, // starts with the first goal
-    goalsOut: 362, // goals + strike: see vo.ts
     // scene 3: dive into the tree's glow → the planned route
-    dive: [362, 374],
-    fieldIn: [368, 378],
-    lost: [380, 424], // faint footsteps wander in and hit a dead end
-    lostFade: [430, 446],
     // scene 4: glowing footprints walk the route, 30 nights
-    walk6: [512, 620],
-    nightsIn: 514,
-    glowOut: [624, 652], // light swells at the top, back to the tree
     // scene 5: bubble flip
-    wide: 648,
-    bubble: 662,
-    flip: 691, // squash 3f, swap, open 4f
-    bubbleOut: 786, // "This Ramadan." holds ~3 s: a pause before any ask
     // scene 6: CTA, slowed down (authority → reciprocity → low friction → real urgency → see it done)
-    // route/stops and the CTA beats (box, typing, ready, chip, post, posted, heart, brand) follow the voice: see vo.ts
+    // everything from the goals on follows the voice (goals, strike, dive, maze, walk, glow, bubble flip, CTA): see vo.ts
     ...VO_BEATS,
   },
 };

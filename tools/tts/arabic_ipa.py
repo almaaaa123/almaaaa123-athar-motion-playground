@@ -1,4 +1,5 @@
 """Shared pronunciations for Arabic/Islamic and medical words (Alma's versions; hers decide, newest wins).
+Reel voice setup (2026-12-17): ibadah ee-BAA-duh, Ramadan Ramadaan, iftar iftaar, Athar A-thar.
 Never change the script or on-screen spelling: only the text sent to the voice engine changes.
 Rules for this voice (Kokoro): no plain `a` (reads "ay") -> use ɑ; no ʔ (reads "t");
 stress mark before doubled consonants; split doubled w with a space; stress right before the vowel in clusters."""
@@ -6,13 +7,13 @@ import re
 
 IPA = {
     'allah': 'ɑˈllɑːh',
-    'athar': 'ˈɑːθɑr',
+    'athar': 'ˈɑθɑr',  # A-thar
     'dhikr': 'ðˈikr',
     "du'a": 'duˈɑːɑ', 'dua': 'duˈɑːɑ',
-    'ramadan': 'ɹˈɑmˌɑðˈɑːn',
-    'iftar': 'ɪftˈɑːr',
+    'ramadan': 'ɹˌɑmɑdˈɑːn',  # Ramadaan
+    'iftar': 'ɪftˈɑːr',  # iftaar
     'shawwal': 'ʃɔː wˈɑːl',
-    'ibadah': 'ɪˈbɑːdə',
+    'ibadah': 'iːbˈɑːdə',  # ee-BAA-duh
     'suhoor': 'sʊˈhuːr',
     'quran': 'kʊrˈɑːn',
     'niyyah': 'nˈijjɑh',
