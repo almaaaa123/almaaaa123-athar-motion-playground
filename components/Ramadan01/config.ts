@@ -1,6 +1,6 @@
 // Ramadan 01: "This Ramadan can feel different": an Athar app teaser built from the reel D techniques.
 // 05 repetition + counter → years that never reach the tree; 07 labels → goals stack up, iftar worry struck;
-// 06 zoom into the picture → the route is already planned; 08 new path wears in → 30 nights;
+// 06 zoom into the picture → a hedge maze, solved by one gold route; 08 new path wears in → 30 nights;
 // 07 bubble flip → "Maybe next year." → "This Ramadan."; then one CTA (Comment RAMADAN).
 // Timing is paced for a calm voice-over (~2.6 words/s) until the real VO exists; every beat lives here.
 import type {LookId} from '../shared/looks';
@@ -84,8 +84,10 @@ export const ramadan01Meta = {
     // scene 3: dive into the tree's glow → the planned route
     dive: [362, 374],
     fieldIn: [368, 378],
-    route: [392, 440], // dashed gold route draws bottom → top
-    stops: [446, 452, 457, 463],
+    lost: [380, 424], // faint footsteps wander in and hit a dead end
+    lostFade: [430, 446],
+    route: [446, 480], // "figure it all out": the gold route draws through the maze in one stroke
+    stops: [482, 488, 494, 500],
     // scene 4: glowing footprints walk the route, 30 nights
     walk6: [512, 620],
     nightsIn: 514,

@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {clamp, EASE, mixColor, pop, prog} from '../shared/anim';
+import {clamp, EASE, mixColor, pop, prog, rand} from '../shared/anim';
 import {Crescent, Fireflies, StarField, Tree} from '../shared/looks';
-import {Bubble, Cap, Field, makePath, PathData, pointAt, Stage, stageFor, Tag, WornPath} from '../shared/paths';
+import {Bubble, Cap, makePath, PathData, pointAt, Stage, stageFor, Tag, WornPath} from '../shared/paths';
 import {Ramadan01Props, ramadan01Meta} from './config';
 
 const B = ramadan01Meta.beats;
@@ -10,8 +10,61 @@ const TREE = {x: 360, y: 1000, h: 330};
 // the ground path to the tree (front view, so footsteps shrink with distance)
 const GROUND = makePath([{x: 40, y: 1185}, {x: 250, y: 1150}, {x: 520, y: 1118}, {x: 560, y: 1080}, {x: 430, y: 1045}, {x: 362, y: 1014}]);
 // the planned route (top view, scene 3–4)
-const ROUTE = makePath([{x: 360, y: 1330}, {x: 300, y: 1130}, {x: 420, y: 910}, {x: 300, y: 690}, {x: 410, y: 480}, {x: 360, y: 300}, {x: 360, y: -40}]);
-const STOP_U = [0.14, 0.3, 0.46, 0.62];
+/** Straight-segment path (maze corridors are angular), sampled like makePath. */
+const polyPath = (pts: {x: number; y: number}[]): PathData => {
+  const samples: PathData['samples'] = [];
+  let s = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], len = Math.hypot(b.x - a.x, b.y - a.y), ang = Math.atan2(b.y - a.y, b.x - a.x);
+    const n = Math.max(2, Math.ceil(len / 8));
+    for (let j = 0; j < n; j++) samples.push({x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, a: ang, s: s + (len * j) / n});
+    s += len;
+  }
+  const z = pts[pts.length - 1], y = pts[pts.length - 2];
+  samples.push({x: z.x, y: z.y, a: Math.atan2(z.y - y.y, z.x - y.x), s});
+  return {samples, length: s};
+};
+// the maze (top view, scene 3–4): the solution corridor is the planned route; the rest are dead ends
+const SOLUTION = [{x: 360, y: 1330}, {x: 360, y: 1185}, {x: 200, y: 1085}, {x: 305, y: 965}, {x: 525, y: 895}, {x: 430, y: 775}, {x: 225, y: 700}, {x: 320, y: 585},
+  {x: 525, y: 515}, {x: 430, y: 405}, {x: 360, y: 330}, {x: 360, y: -40}];
+const ROUTE = polyPath(SOLUTION);
+const DEAD_ENDS = [
+  [{x: 200, y: 1085}, {x: 70, y: 1160}],
+  [{x: 305, y: 965}, {x: 125, y: 900}, {x: 90, y: 790}],
+  [{x: 525, y: 895}, {x: 650, y: 985}, {x: 610, y: 1110}],
+  [{x: 430, y: 775}, {x: 640, y: 700}, {x: 665, y: 585}],
+  [{x: 225, y: 700}, {x: 85, y: 625}],
+  [{x: 320, y: 585}, {x: 190, y: 505}, {x: 110, y: 420}],
+  [{x: 525, y: 515}, {x: 655, y: 440}],
+  [{x: 430, y: 405}, {x: 230, y: 360}, {x: 140, y: 290}],
+  [{x: 360, y: 1185}, {x: 545, y: 1225}, {x: 690, y: 1170}],
+  [{x: 525, y: 895}, {x: 600, y: 810}],
+];
+// the faint first try: in, and straight into a dead end ("figure it all out yourself")
+const LOST = polyPath([{x: 360, y: 1330}, {x: 360, y: 1185}, {x: 200, y: 1085}, {x: 305, y: 965}, {x: 125, y: 900}, {x: 92, y: 800}]);
+const STOP_U = [0.14, 0.3, 0.47, 0.64];
+
+/** Deep-emerald hedge maze: leafy hedge mass, dark earth corridors with shadowed edges. Nothing bright. */
+const Maze: React.FC<{st: Stage; children?: React.ReactNode}> = ({st, children}) => {
+  const leaves = React.useMemo(() => Array.from({length: 2600}, (_, i) => ({
+    x: rand(i * 3 + 1) * 720, y: rand(i * 3 + 2) * 1280, r: 3 + rand(i * 3 + 3) * 6,
+    c: ['#0b3626', '#0e4130', '#114a37', '#0a3021', '#135240'][Math.floor(rand(i * 7 + 5) * 5)],
+  })), []);
+  const corridors = [SOLUTION, ...DEAD_ENDS].map((pts) => 'M' + pts.map((q) => `${q.x} ${q.y}`).join(' L'));
+  return (
+    <AbsoluteFill style={{background: '#082a1e'}}>
+      <svg width={720} height={1280} style={{position: 'absolute'}}>
+        {leaves.map((l, i) => <circle key={i} cx={l.x} cy={l.y} r={l.r} fill={l.c} />)}
+        {/* hedge shadow falling into the corridors, then the earth floor */}
+        {corridors.map((d, i) => <path key={'s' + i} d={d} fill="none" stroke="#010805" strokeOpacity={0.75} strokeWidth={80} strokeLinecap="round" strokeLinejoin="round" style={{filter: 'blur(7px)'}} />)}
+        {corridors.map((d, i) => <path key={'e' + i} d={d} fill="none" stroke="#0a1710" strokeWidth={58} strokeLinecap="round" strokeLinejoin="round" />)}
+        {corridors.map((d, i) => <path key={'c' + i} d={d} fill="none" stroke="#10231a" strokeOpacity={0.7} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" style={{filter: 'blur(4px)'}} />)}
+        {children}
+      </svg>
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${st.bgOuter} 0%, ${st.bgOuter}e6 13%, ${st.bgOuter}55 30%, transparent 40%, transparent 86%, ${st.bgOuter}aa 100%)`}} />
+    </AbsoluteFill>
+  );
+};
 const STEPS = 22;
 
 /** One glowing footprint (sole + toes), pointing along `a`. */
@@ -100,6 +153,8 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
   const flash = interpolate(f, [B.dive[0] + 6, B.dive[1], B.fieldIn[1] + 4], [0, 0.4, 0], clamp);
   const routeU = interpolate(f, B.route, [0, 1], {...clamp, easing: EASE.inOut});
   const walkU = interpolate(f, B.walk6, [0, 1], clamp);
+  const lostU = interpolate(f, B.lost, [0, 0.96], clamp);
+  const lostO = f < B.lost[0] ? 0 : 1 - prog(f, B.lostFade[0], B.lostFade[1] - B.lostFade[0], EASE.inOut);
   const nights = Math.max(1, Math.min(30, 1 + Math.floor(29 * walkU + 0.0001)));
   const nightsO = prog(f, B.nightsIn, 6) * (1 - prog(f, B.glowOut[0], 10));
   const glow = interpolate(f, [B.glowOut[0], B.wide, B.wide + 16], [0, 0.95, 0], clamp);
@@ -151,8 +206,9 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
       {/* scene 3–4: inside the light, the route is already planned */}
       {fieldO > 0 && (
         <AbsoluteFill style={{opacity: fieldO, transform: `scale(${1.1 - 0.1 * settle})`, filter: `blur(${10 * (1 - settle)}px)`}}>
-          <Field st={st} seed={13}>
-            {walkU > 0 && <WornPath p={ROUTE} st={st} to={walkU} strength={0.55} width={36} glow={0.25} seed={41} />}
+          <Maze st={st}>
+            {lostO > 0 && <Steps p={LOST} u={lostU} st={st} f={f} o={lostO * 0.45} size={1.05} born={(k) => B.lost[0] + ((k + 0.5) / STEPS) / 0.96 * (B.lost[1] - B.lost[0])} />}
+            {walkU > 0 && <WornPath p={ROUTE} st={st} to={walkU} strength={0.35} width={34} glow={0.3} seed={41} />}
             {routeU > 0 && (() => {
               const pts = ROUTE.samples.filter((q) => q.s <= routeU * ROUTE.length);
               const e = pointAt(ROUTE, routeU);
@@ -169,11 +225,11 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
                 <circle r={7.5} fill={walkU >= u ? st.accent : '#f6e2a8'} />
               </g>;
             })}
-          </Field>
+          </Maze>
           {STOP_U.map((u, i) => {
             const q = pointAt(ROUTE, u);
             const done = walkU >= u;
-            const right = i % 2 === 0;
+            const right = q.x <= 360;
             return <Tag key={i} text={(done ? '✓ ' : '') + (stops[i] ?? '')} x={q.x + (right ? 130 : -130)} y={q.y} t={prog(f, B.stops[i], 6)} st={st} fs={19}
               color={done ? st.accent : st.text} border={done ? st.accent : undefined} />;
           })}

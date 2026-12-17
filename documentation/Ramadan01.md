@@ -16,8 +16,8 @@ Our first Athar reel built from the reel D techniques. It is an app teaser in em
 |---|---|---|---|
 | 0–186 | 1 | Repetition + counter (05) | Glowing footprints head for the white tree. Year counter 2023 → 2026: each walk gets a little further, fades and never arrives. 2027 turns gold, tag **IN 53 DAYS**. |
 | 190–360 | 2 | Labels (07) | Goal pills drop in as they are said and stack up. Each one slows the new walk (the weight). **WHAT'S FOR IFTAR?** is struck through. |
-| 362–505 | 3 | Zoom into the picture (06) | A dive into the tree's light lands on a night field. A dashed gold route draws itself, with stops SUHOOR · IBADAH · MOVE · IFTAR: it is already planned. |
-| 512–640 | 4 | New path wears in (08) | Footprints walk the route and it wears in. Each stop gets a ✓ and the NIGHT counter fills 1 → 30. The light swells. |
+| 362–505 | 3 | Zoom into the picture (06) | A dive into the tree's light lands on a deep-emerald hedge maze. Faint footprints wander in and hit a dead end (f380–446). On "*figure it all out*" one gold route draws through the maze in a single stroke (f446–480), with stops SUHOOR · IBADAH · MOVE · IFTAR. Only the route and the footprints are bright. |
+| 512–640 | 4 | New path wears in (08) | Footprints walk the route through the maze and it wears in. Each stop gets a ✓ and the NIGHT counter fills 1 → 30. The light swells. |
 | 648–756 | 5 | Bubble flip (07) | Back at the tree, the trail now reaches it. "Maybe next year." squashes and flips to "This Ramadan." |
 | 770–869 | 6 | CTA | "Comment RAMADAN", a comment box types RAMADAN, Post lights up, chip **RAMADAN IN 53 DAYS**, brand line. |
 
