@@ -9,7 +9,7 @@ import re
 # as one continuous generation. Two differ from the setup as written, because Kokoro misreads them:
 #  "ee-BAA-duh" in capitals is spelled out letter by letter (B-A-A), so it goes lowercase;
 #  "A-thar" is read "AY-thar", so it is "Aa-thar" (the open "ah" of Alma's A-thaar).
-# "Qur-aan" is read "kwer-aan" (check before using it; "Koor-aan" is closer).
+# "Qur-aan" is read "kwer-aan": Quran (and Dhuhr) go as IPA instead, see IPA_OVER_SPELL.
 SPELL = {
     'ibadah': 'ee-baa-duh',
     'ramadan': 'Ramadaan',
@@ -37,7 +37,8 @@ IPA = {
     'shawwal': 'ʃɔː wˈɑːl',
     'ibadah': 'iːbˈɑːdə',  # ee-BAA-duh
     'suhoor': 'sʊˈhuːr',
-    'quran': 'kʊrˈɑːn',
+    'quran': 'kʊrˈɑːɑn',  # Alma's recording 2026-12-18: qu-RAA-an, a clear short u and a long aa (she picked B)
+    'dhuhr': 'ðˈʊhʊr',  # Alma's recording 2026-12-18: DHU-hur, dh as in "this", rolled r (she picked B)
     'niyyah': 'nˈijjɑh',
     'deen': 'dˈiːn',
     'kinesiologist': 'kɪnˌiːsiˈɑːləʤɪst',
@@ -45,10 +46,12 @@ IPA = {
 _WORD = re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(IPA, key=len, reverse=True)) + r")\b", re.I)
 
 
-def to_phonemes(text: str, phonemize) -> str:
-    """Phonemise English with `phonemize(str) -> str`, swapping in IPA for words in the table."""
+def to_phonemes(text: str, phonemize, only=None) -> str:
+    """Phonemise English with `phonemize(str) -> str`, swapping in IPA for words in the table
+    (or only for the words in `only`)."""
     out, last = [], 0
-    for m in _WORD.finditer(text):
+    rx = _WORD if only is None else re.compile(r"\b(" + "|".join(re.escape(w) for w in only) + r")\b", re.I)
+    for m in rx.finditer(text):
         chunk = text[last:m.start()]
         if chunk.strip() and re.match(r"^\s*[,.!?;:]", chunk) and out:
             out[-1] += chunk.strip()[0]; chunk = chunk.strip()[1:]
@@ -72,3 +75,14 @@ def to_phonemes(text: str, phonemize) -> str:
         if p:
             out.append(p)
     return ' '.join(out)
+
+
+# Words with no English spelling that the voice says right: these go to the engine as IPA,
+# even in reels that otherwise send phonetic spellings ("Dhuhur" reads "dyoo-her"; "Qur-aan" reads "kwer-aan").
+IPA_OVER_SPELL = ('quran', 'dhuhr')
+
+
+def tts_phonemes(text: str, phonemize) -> str:
+    """The reel setup: phonetic spellings for SPELL words, IPA for IPA_OVER_SPELL words, all as one phoneme string."""
+    spelled = _SPELL_RE.sub(lambda m: m.group(1) if m.group(1).lower() in IPA_OVER_SPELL else SPELL[m.group(1).lower()], text)
+    return to_phonemes(spelled, phonemize, only=IPA_OVER_SPELL)

@@ -10,6 +10,7 @@ import {Motion07, motion07Defaults, motion07Meta, motion07Looks} from '../compon
 import {Motion08, motion08Defaults, motion08Meta, motion08Looks} from '../components/Motion08';
 import {Ramadan01, ramadan01Defaults, ramadan01Meta, ramadan01Looks} from '../components/Ramadan01';
 import {ReelSkill, reelSkillDefaults, reelSkillMeta, reelSkillLooks} from '../components/ReelSkill';
+import {Habit01, habit01Defaults, habit01Meta, habit01Looks} from '../components/Habit01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -167,6 +168,20 @@ export const MOTIONS: Entry[] = [
       {key: 'splitLine', label: '10 Split text line', kind: 'text'},
       {key: 'stops', label: '12 Glow: three pills', kind: 'text'},
       {key: 'grain', label: '11 Grain strength', kind: 'number', min: 0, max: 0.2, step: 0.01},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: habit01Meta, component: Habit01, defaults: habit01Defaults, looks: habit01Looks, onlyLooks: ['athar-night'],
+    technique: 'Tracker-series reel (Formula D) with an open loop: ten habits vanish, a sealed "rule" card, one habit and three small doses, a 30-circle grid filling gold, a path worn through grass, the Lally 2010 study row with one missed day, the rule revealed, a half circle that still counts, a match cut from the half circle to the crescent with a pullback to the tree, then the comment-ONE CTA. Kokoro af_heart voice-over, one continuous take.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'habits', label: 'Ten habits (comma separated)', kind: 'text'},
+      {key: 'doses', label: 'Three small doses (comma separated)', kind: 'text'},
+      {key: 'rule', label: 'The rule', kind: 'text'},
+      {key: 'keyword', label: 'Comment keyword', kind: 'text'},
+      {key: 'brand', label: 'Brand line', kind: 'text'},
+      {key: 'source', label: 'Study source', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
