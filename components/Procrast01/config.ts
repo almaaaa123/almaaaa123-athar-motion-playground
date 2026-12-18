@@ -1,4 +1,6 @@
 // Procrast 01: "The box follows you": why we put things off, and three steps out (for everyone, no host).
+// Structure: hook 0–2.6 s · open loop 3–6 s ("not laziness: your brain is protecting your mood") · discovery 7–26 s
+// (exit, phone, relief, the box, Sirois & Pychyl close the loop) · value 27–46 s (the 2025 study's three steps) · payoff.
 // Hook: the task you avoided comes to bed with you (a box at the foot of the bed). The relief of avoiding is temporary:
 // the box scene (set it down, walk away, it follows). Research: Sirois & Pychyl 2013 (short-term mood repair, the
 // future self inherits the stress) and Garg, Shelat & Schooler 2025 (1,035 people; a short exercise). Open loop:
@@ -10,7 +12,7 @@ import {VO_DURATION, VO_LINES, VO_SENT} from './vo';
 
 export type Procrast01Props = {
   look: LookId;
-  lines: string; // 26 captions, one per spoken sentence (*accent*, / = new line)
+  lines: string; // 23 captions, one per spoken sentence (*accent*, / = new line)
   task: string; // label on the box
   feelings: string; // the three named feelings, comma separated
   steps: string; // the three step cards, comma separated
@@ -23,34 +25,31 @@ export const procrast01Defaults: Procrast01Props = {
   look: 'athar-night',
   lines: [
     'The task you avoided all day/comes to *bed* with you.',
-    "Here's *why* that happens.",
-    'When something feels/overwhelming, boring or/uncomfortable, your brain/looks for an *exit.*',
-    'So you check your *phone.*',
+    "It's not *laziness.*",
+    'Your brain is/*protecting your mood.*',
+    'When a task feels *heavy,*/your brain looks for an *exit.*',
+    'Your *phone.*',
     'One more *video.*',
     '*Later.*',
-    'And for a moment,/it feels like *relief.*',
-    "But the relief/*doesn't last.*",
-    'The task is still there,/and part of your mind/keeps *reminding* you.',
+    'The relief is real,/but it *doesn\'t last.*',
     "You're not getting rid/of the *discomfort.*",
     "You're just *postponing it.*",
-    'Psychologists *Sirois* and *Pychyl*/describe procrastination as/*short-term mood repair.*',
-    'You feel better now,/and your *future self*/inherits the stress.',
-    'A *2025 study* of *1,035 people*/tested a short exercise.',
-    "Afterwards, people felt/*more likely* to get to/the task they'd been avoiding.",
-    'It came down to/*three steps.*',
+    'Psychologists *Sirois* and *Pychyl*/call this/*short-term mood repair.*',
+    'Your *future self*/inherits the stress.',
+    'A *2025 study* of *1,035 people*/tested *three small steps.*',
     '*One,* name the feeling.',
-    'Overwhelmed, bored,/afraid of getting it *wrong.*',
+    'Bored, overwhelmed,/afraid of getting it *wrong.*',
     '*Two,* shrink the task.',
-    'Not *three hours*/of studying.',
-    'Open the book,/and read *one page.*',
-    '*Three,* pick a reward/for after you make *progress.*',
-    'Stop waiting to feel/*motivated* before you begin.',
-    'Avoiding the task gives you/a moment of *relief.*',
-    'Finishing it gives you/something better:/*peace of mind.*',
+    'Not *three hours.*',
+    '*One page.*',
+    '*Three,* pick a reward/for after.',
+    'Afterwards, people felt/*more likely* to get to it.',
+    'Avoiding the task buys you/a moment of *relief.*',
+    'Finishing it buys you/*peace of mind.*',
     "Send this to someone who's/been carrying a *box* all week.",
   ].join('\n'),
   task: 'THE TASK',
-  feelings: 'OVERWHELMED,BORED,AFRAID OF GETTING IT WRONG',
+  feelings: 'BORED,OVERWHELMED,AFRAID OF GETTING IT WRONG',
   steps: 'NAME IT,SHRINK IT,REWARD IT',
   source1: 'Sirois & Pychyl, 2013 · Social and Personality Psychology Compass',
   source2: 'Garg, Shelat & Schooler, 2025 · BMC Psychology',

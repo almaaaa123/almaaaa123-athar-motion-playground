@@ -188,7 +188,7 @@ export const MOTIONS: Entry[] = [
   },
   {
     meta: procrast01Meta, component: Procrast01, defaults: procrast01Defaults, looks: procrast01Looks, onlyLooks: ['athar-night'],
-    technique: 'Psychology explainer for everyone (no host): the box that follows you. The avoided task sits at the foot of the bed, the brain looks for an exit, the phone scroll with motion blur and a LATER stamp, a relief meter that drains, then the box scene (set it down, walk away, it hops after you). Sirois & Pychyl 2013 as a NOW/LATER split where the future self inherits the box; Garg, Shelat & Schooler 2025 as 1,035 dots and a modest dial toward "soon". Open loop: three sealed cards open (name it, shrink it, reward it). Ending: the box dissolves into light, 11:47 becomes 10:30. One CTA: send it to one person. Kokoro af_heart voice-over, one continuous take.',
+    technique: 'Psychology explainer for everyone (no host): the box that follows you. Hook → open loop → discovery → value → payoff timeline. The avoided task sits at the foot of the bed; not laziness, mood; the brain looks for an exit, the phone scroll with motion blur and a LATER stamp, a relief meter that drains, then the box scene (set it down, walk away, it hops after you). Sirois & Pychyl 2013 as a NOW/LATER split where the future self inherits the box; Garg, Shelat & Schooler 2025 as 1,035 dots and a modest dial toward "soon". Open loop: three sealed cards open (name it, shrink it, reward it). Ending: the box dissolves into light, 11:47 becomes 10:30. One CTA: send it to one person. Kokoro af_heart voice-over, one continuous take.',
     fields: [
       {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
       {key: 'task', label: 'Label on the box', kind: 'text'},

@@ -13,21 +13,20 @@ from arabic_ipa import tts_phonemes
 VOICE, LANG, SPEED = 'af_heart', 'en-us', 0.95
 # (script line, sentence): one sentence per entry; the timing script finds one pause after each
 SENTENCES = [
-    (1, "The task you avoided all day comes to bed with you."), (1, "Here's why that happens."),
-    (2, "When something feels overwhelming, boring or uncomfortable, your brain looks for an exit."),
-    (3, "So you check your phone."), (3, "One more video."), (3, "Later."),
-    (4, "And for a moment, it feels like relief."),
-    (5, "But the relief doesn't last."), (5, "The task is still there, and part of your mind keeps reminding you."),
+    (1, "The task you avoided all day comes to bed with you."),
+    (2, "It's not laziness."), (2, "Your brain is protecting your mood."),
+    (3, "When a task feels heavy, your brain looks for an exit."),
+    (4, "Your phone."), (4, "One more video."), (4, "Later."),
+    (5, "The relief is real, but it doesn't last."),
     (6, "You're not getting rid of the discomfort."), (6, "You're just postponing it."),
-    (7, "Psychologists Sirois and Pychyl describe procrastination as short-term mood repair."), (7, "You feel better now, and your future self inherits the stress."),
-    (8, "A twenty twenty-five study of one thousand and thirty-five people tested a short exercise."), (8, "Afterwards, people felt more likely to get to the task they'd been avoiding."),
-    (9, "It came down to three steps."),
-    (10, "One, name the feeling."), (10, "Overwhelmed, bored, afraid of getting it wrong."),
-    (11, "Two, shrink the task."), (11, "Not three hours of studying."), (11, "Open the book, and read one page."),
-    (12, "Three, pick a reward for after you make progress."),
-    (13, "Stop waiting to feel motivated before you begin."),
-    (14, "Avoiding the task gives you a moment of relief."), (14, "Finishing it gives you something better: peace of mind."),
-    (15, "Send this to someone who's been carrying a box all week."),
+    (7, "Psychologists Sirois and Pychyl call this short-term mood repair."), (7, "Your future self inherits the stress."),
+    (8, "A twenty twenty-five study of one thousand and thirty-five people tested three small steps."),
+    (9, "One, name the feeling."), (9, "Bored, overwhelmed, afraid of getting it wrong."),
+    (10, "Two, shrink the task."), (10, "Not three hours."), (10, "One page."),
+    (11, "Three, pick a reward for after."),
+    (12, "Afterwards, people felt more likely to get to it."),
+    (13, "Avoiding the task buys you a moment of relief."), (13, "Finishing it buys you peace of mind."),
+    (14, "Send this to someone who's been carrying a box all week."),
 ]
 
 model, voices, outdir = sys.argv[1:4]

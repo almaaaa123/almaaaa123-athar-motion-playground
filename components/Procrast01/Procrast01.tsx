@@ -12,8 +12,8 @@ const S = (i: number) => VO_SENT[i].s; // sentence i starts (frame)
 const E = (i: number) => VO_SENT[i].e; // sentence i ends
 const W = (i: number, k: number) => VO_LINES[i].at[Math.min(k, VO_LINES[i].at.length - 1)]; // spoken word k of sentence i
 // Captions whose digits stand for several spoken words: caption word → spoken word index.
-// 13: "A 2025 study of 1,035 people…" is spoken "A twenty twenty-five study of one thousand and thirty-five people…"
-const CAP_WORDS: Record<number, number[]> = {13: [0, 1, 3, 4, 5, 9, 10, 11, 12, 13]};
+// 12: "A 2025 study of 1,035 people…" is spoken "A twenty twenty-five study of one thousand and thirty-five people…"
+const CAP_WORDS: Record<number, number[]> = {12: [0, 1, 3, 4, 5, 9, 10, 11, 12, 13]};
 const capAt = (i: number) => (CAP_WORDS[i] ? CAP_WORDS[i].map((k) => VO_LINES[i].at[k]) : VO_LINES[i].at);
 
 const INK = '#ece8de', INK_SHADE = '#c9c3b6';
@@ -119,63 +119,56 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
   const win = (a: number, b: number) => (f >= a - 1 && f < b ? prog(f, a, 6) * (1 - prog(f, b - 6, 6, EASE.in)) : 0);
   const pulse = (k: number) => 0.5 + 0.5 * Math.sin(k);
 
-  // ---- 1 · hook: the box at the foot of the bed ----
-  const o1 = win(0, S(2));
+  // ===== HOOK (0–2.6 s) + OPEN LOOP (3.2–6.3 s): the box at the foot of the bed; not laziness, mood =====
+  const o1 = win(0, S(3));
   const creep = ease(f, W(0, 6), 12, CURVES.overshoot); // "comes to bed with you": it slides one step closer
-  // ---- 2 · the exit ----
-  const o2 = win(S(2), S(3));
-  const exitT = prog(f, W(2, 11), 10);
-  // ---- 3 · the phone ----
-  const o3 = win(S(3), S(6));
-  const swipe = (at: number) => ease(f, at, 9, CURVES.standard);
-  const scroll = swipe(S(3) + 12) + swipe(S(4)) + swipe(W(4, 2)) + swipe(S(5) - 4);
-  const speed = Math.abs(scroll - [S(3) + 12, S(4), W(4, 2), S(5) - 4].reduce((acc, at) => acc + ease(f - 1, at, 9, CURVES.standard), 0));
-  // ---- 4–5 · relief, then it drains; the box reminds ----
-  const o4 = win(S(6), S(9));
-  const relief = interpolate(f, [S(6) + 6, E(6), S(7) + 4, E(7)], [0, 1, 1, 0.12], {...clamp, easing: EASE.inOut});
-  const boxIn = prog(f, S(8), 10);
-  const remind = f >= W(8, 10) ? pulse((f - W(8, 10)) / 3) * (1 - prog(f, E(8), 8)) : 0;
-  // ---- 6 · the box scene: set it down, walk away, it follows ----
-  const o6 = win(S(9), S(11));
-  const t0 = S(9);
-  const down = ease(f, t0, 10, CURVES.in); // the box drops to the floor
+  // ===== DISCOVERY (7.0–26.0 s) =====
+  const o2 = win(S(3), S(4)); // the exit
+  const exitT = prog(f, W(3, 10), 10);
+  const o3 = win(S(4), S(7)); // the phone
+  const SW = [S(4) + 4, S(5), W(5, 2), S(6) - 4];
+  const swipe = (at: number, g = f) => ease(g, at, 9, CURVES.standard);
+  const scroll = SW.reduce((acc, at) => acc + swipe(at), 0);
+  const speed = Math.abs(scroll - SW.reduce((acc, at) => acc + swipe(at, f - 1), 0));
+  const o4 = win(S(7), S(8)); // relief, then it doesn't last
+  const relief = interpolate(f, [S(7) + 2, W(7, 3), W(7, 5), E(7)], [0, 1, 1, 0.12], {...clamp, easing: EASE.inOut});
+  const boxIn = prog(f, W(7, 5), 8);
+  const remind = f >= W(7, 6) ? pulse((f - W(7, 6)) / 3) : 0;
+  const o6 = win(S(8), S(10)); // the box scene
+  const t0 = S(8);
+  const down = ease(f, t0, 10, CURVES.in);
   const land = t0 + 10;
-  const walkA = interpolate(f, [land + 14, S(10) + 6], [0, 1], {...clamp, easing: EASE.inOut});
+  const walkA = interpolate(f, [land + 12, S(9) + 6], [0, 1], {...clamp, easing: EASE.inOut});
   const personX = 300 + 230 * walkA;
-  const walking = f > land + 14 && f < S(10) + 6;
-  const hops = interpolate(f, [S(10) + 2, S(10) + 26], [0, 3], clamp);
+  const walking = f > land + 12 && f < S(9) + 6;
+  const hops = interpolate(f, [S(9) + 2, S(9) + 26], [0, 3], clamp);
   const hopUp = Math.sin((hops % 1) * Math.PI) * 30 * (hops < 3 ? 1 : 0);
   const boxX = 355 + (95 / 3) * hops;
   const boxDrop = interpolate(down, [0, 1], [-28, 0]);
   const landSquash = f >= land ? 0.22 * Math.sin(Math.min(1, (f - land) / 8) * Math.PI) * (1 - prog(f, land + 8, 1)) : 0;
-  const hopSquash = hops > 0 && hops < 3 && hops % 1 < 0.12 ? 0.12 : hops >= 3 ? 0.18 * (1 - prog(f, S(10) + 26, 8)) : 0;
-  const glance = f >= S(10) + 18 ? -1 : 1;
-  // ---- 7 · now vs later (Sirois & Pychyl) ----
-  const o7 = win(S(11), S(13));
-  const pass = ease(f, W(12, 8), 16, CURVES.inOut); // "inherits"
-  // ---- 8 · the 2025 study ----
-  const o8 = win(S(13), S(15));
-  const count = Math.round(interpolate(f, [W(13, 5), W(13, 9) + 6], [0, 1035], {...clamp, easing: EASE.inOut}));
-  const dial = 0.34 + 0.22 * ease(f, W(14, 4), 20, CURVES.inOut); // modest: a self-reported nudge toward "soon"
-  // ---- 9–12 · three steps ----
-  const o9 = win(S(15), S(22));
-  const open = [S(16), S(18), S(21)].map((a) => ease(f, a, 12, CURVES.inOut));
-  const active = f >= S(21) ? 2 : f >= S(18) ? 1 : f >= S(16) ? 0 : -1;
-  const panel = (k: number) => (k === 0 ? win(S(16), S(18)) : k === 1 ? win(S(18), S(21)) : win(S(21), S(22)));
-  const shrink = ease(f, W(20, 0), 18, CURVES.inOut);
-  const rewardRun = interpolate(f, [S(21) + 6, W(21, 8)], [0, 1], {...clamp, easing: EASE.inOut});
-  // ---- 13 · begin ----
-  const o13 = win(S(22), S(23));
-  const walk13 = interpolate(f, [S(22) + 2, W(22, 6)], [0, 1], {...clamp, easing: EASE.inOut});
-  const lift = prog(f, W(22, 7), 10);
-  // ---- 14 · relief vs peace of mind ----
-  const o14 = win(S(23), S(25));
-  const fin = ease(f, W(24, 0), 22, CURVES.inOut); // "Finishing it": the box folds and dissolves
-  const flip = f >= W(24, 0) ? Math.abs(Math.cos(Math.min(1, (f - W(24, 0)) / 8) * Math.PI)) : 1;
-  // ---- 15 · CTA ----
-  const o15 = win(S(25), VO_DURATION + 10);
-  const sendT = prog(f, S(25) + 2, 10);
-  const lastHop = f >= W(25, 9) ? Math.sin(Math.min(1, (f - W(25, 9)) / 10) * Math.PI) * 18 : 0;
+  const hopSquash = hops > 0 && hops < 3 && hops % 1 < 0.12 ? 0.12 : hops >= 3 ? 0.18 * (1 - prog(f, S(9) + 26, 8)) : 0;
+  const glance = f >= S(9) + 18 ? -1 : 1;
+  const o7 = win(S(10), S(12)); // now vs later (Sirois & Pychyl) — closes the open loop
+  const pass = ease(f, W(11, 3), 16, CURVES.inOut); // "inherits"
+  // ===== VALUE (26.7–46.1 s) =====
+  const CARDS_AT = W(12, 11); // "three small steps": the cards arrive
+  const o8 = win(S(12), CARDS_AT + 8); // the 2025 study
+  const count = Math.round(interpolate(f, [W(12, 5), W(12, 9) + 4], [0, 1035], {...clamp, easing: EASE.inOut}));
+  const o9 = win(CARDS_AT, S(19));
+  const open = [S(13), S(15), S(18)].map((a) => ease(f, a, 12, CURVES.inOut));
+  const active = f >= S(18) ? 2 : f >= S(15) ? 1 : f >= S(13) ? 0 : -1;
+  const panel = (k: number) => (k === 0 ? win(S(13), S(15)) : k === 1 ? win(S(15), S(18)) : win(S(18), S(19)));
+  const shrink = ease(f, S(17), 16, CURVES.inOut); // "One page."
+  const rewardRun = interpolate(f, [S(18) + 4, E(18) - 2], [0, 1], {...clamp, easing: EASE.inOut});
+  const o10 = win(S(19), S(20)); // the result
+  const dial = 0.34 + 0.22 * ease(f, W(19, 4), 20, CURVES.inOut); // modest: a self-reported nudge toward "soon"
+  // ===== PAYOFF (46.7 s → end) =====
+  const o14 = win(S(20), S(22));
+  const fin = ease(f, W(21, 0), 22, CURVES.inOut); // "Finishing it": the box folds and dissolves
+  const flip = f >= W(21, 0) ? Math.abs(Math.cos(Math.min(1, (f - W(21, 0)) / 8) * Math.PI)) : 1;
+  const o15 = win(S(22), VO_DURATION + 10);
+  const sendT = prog(f, S(22) + 2, 10);
+  const lastHop = f >= W(22, 8) ? Math.sin(Math.min(1, (f - W(22, 8)) / 10) * Math.PI) * 18 : 0;
 
   return (
     <AbsoluteFill style={{background: '#021510'}}>
@@ -183,31 +176,34 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
       <NightSky />
       <StarField n={50} color="#eafff4" maxY={720} />
 
-      {/* 1 · hook */}
+      {/* HOOK + OPEN LOOP */}
       {o1 > 0 && <AbsoluteFill style={{opacity: o1}}>
         <Bedroom st={st} time="11:47 PM">
-          <Box x={640 - 22 * creep} w={84} st={st} label={p.task} glow={0.6 + 0.4 * pulse(f / 7) + (f >= S(1) ? 0.6 * (1 - prog(f, S(1) + 4, 16)) : 0)} />
+          <Box x={640 - 22 * creep} w={84} st={st} label={p.task} glow={0.6 + 0.4 * pulse(f / 7) + (f >= S(2) ? 0.6 * (1 - prog(f, S(2) + 4, 16)) : 0)} />
         </Bedroom>
+        <Tag text="LAZINESS" x={360} y={720} t={prog(f, W(1, 2), 7)} st={st} fs={22} strike={prog(f, W(1, 2) + 8, 8)} />
+        {f >= W(2, 3) && <AbsoluteFill style={{opacity: prog(f, W(2, 3), 8)}}>
+          <GuideGlow x={360} y={720} r={110} o={0.8} dim={0.15} />
+        </AbsoluteFill>}
+        <Tag text="MOOD" x={360} y={720} t={prog(f, W(2, 5), 7) * (f >= W(2, 3) ? 1 : 0)} st={st} fs={26} color={gold} border={gold} />
       </AbsoluteFill>}
 
-      {/* 2 · the brain looks for an exit */}
+      {/* DISCOVERY · the brain looks for an exit */}
       {o2 > 0 && <AbsoluteFill style={{opacity: o2}}>
-        <Svg>
-          <line x1={0} y1={FLOOR} x2={720} y2={FLOOR} stroke="#1d4a3a" strokeWidth={2} />
+        <Svg zoom={1.15}>
+          <line x1={-200} y1={FLOOR} x2={920} y2={FLOOR} stroke="#1d4a3a" strokeWidth={2} />
           {exitT > 0 && <g opacity={exitT}>
-            <rect x={560} y={FLOOR - 250 * exitT} width={110} height={250 * exitT} rx={8} fill="#f6e2a8" opacity={0.9} style={{filter: 'blur(1px)'}} />
-            <rect x={520} y={FLOOR - 300} width={190} height={320} fill={gold} opacity={0.16} style={{filter: 'blur(30px)'}} />
+            <rect x={540} y={FLOOR - 250 * exitT} width={110} height={250 * exitT} rx={8} fill="#f6e2a8" opacity={0.9} style={{filter: 'blur(1px)'}} />
+            <rect x={500} y={FLOOR - 300} width={190} height={320} fill={gold} opacity={0.16} style={{filter: 'blur(30px)'}} />
           </g>}
-          <Box x={300} w={150} st={st} label={p.task} glow={0.5} />
+          <Box x={290} w={150} st={st} label={p.task} glow={0.5} squash={0.06 * pop(f, W(3, 4), 10, 1) * (1 - prog(f, W(3, 4) + 10, 6))} />
         </Svg>
-        <Tag text="OVERWHELMING" x={300} y={500} t={prog(f, W(2, 3), 7)} st={st} fs={19} />
-        <Tag text="BORING" x={190} y={570} t={prog(f, W(2, 4), 7)} st={st} fs={19} />
-        <Tag text="UNCOMFORTABLE" x={330} y={640} t={prog(f, W(2, 6), 7)} st={st} fs={19} />
-        <Lbl st={st} text="EXIT" x={615} y={FLOOR - 278} o={exitT} color={gold} size={16} />
+        <Tag text="HEAVY" x={290} y={640} t={prog(f, W(3, 4), 7)} st={st} fs={22} />
+        <Lbl st={st} text="EXIT" x={595} y={FLOOR - 312} o={exitT} color={gold} size={16} />
       </AbsoluteFill>}
 
-      {/* 3 · the phone */}
-      {o3 > 0 && <AbsoluteFill style={{opacity: o3, transform: `scale(${0.9 + 0.1 * prog(f, S(3), 10)})`}}>
+      {/* DISCOVERY · the phone */}
+      {o3 > 0 && <AbsoluteFill style={{opacity: o3, transform: `scale(${0.9 + 0.1 * prog(f, S(4), 10)})`}}>
         <Svg>
           <defs>
             <clipPath id="pc3"><rect x={210} y={440} width={300} height={580} rx={34} /></clipPath>
@@ -225,11 +221,11 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
             })}
           </g></g>
         </Svg>
-        {f >= S(5) && <div style={{position: 'absolute', left: 360, top: 735, transform: `translate(-50%,-50%) rotate(-9deg) scale(${pop(f, S(5), 9, 1.25)})`,
+        {f >= S(6) && <div style={{position: 'absolute', left: 360, top: 735, transform: `translate(-50%,-50%) rotate(-9deg) scale(${pop(f, S(6), 9, 1.25)})`,
           padding: '8px 26px', border: `3px solid ${gold}`, borderRadius: 10, background: 'rgba(2,21,16,0.8)', fontFamily: st.mono, fontWeight: 700, fontSize: 40, letterSpacing: '0.2em', color: gold}}>LATER</div>}
       </AbsoluteFill>}
 
-      {/* 4–5 · relief, then it drains */}
+      {/* DISCOVERY · relief, then it doesn't last */}
       {o4 > 0 && <AbsoluteFill style={{opacity: o4}}>
         <AbsoluteFill style={{background: `radial-gradient(circle 300px at 330px 820px, rgba(246,214,140,${0.28 * relief}), transparent 75%)`}} />
         <Svg zoom={ZOOM}>
@@ -239,27 +235,26 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
           <rect x={160} y={1030} width={400} height={14} rx={7} fill="#0b3a2a" />
           <rect x={160} y={1030} width={400 * relief} height={14} rx={7} fill={gold} />
         </Svg>
-        <Lbl st={st} text="RELIEF" x={360} y={1034} o={prog(f, S(6), 8)} color={gold} size={14} />
-        <Lbl st={st} text="The relief is the trap." x={360} y={1130} o={win(S(8), E(8) + 1)} italic size={30} color={gold} />
+        <Lbl st={st} text="RELIEF" x={360} y={1034} o={prog(f, S(7), 8)} color={gold} size={14} />
+        <Lbl st={st} text="The relief is the trap." x={360} y={1130} o={win(W(7, 5), E(7) + 1)} italic size={30} color={gold} />
       </AbsoluteFill>}
 
-      {/* 6 · the box scene */}
+      {/* DISCOVERY · the box scene */}
       {o6 > 0 && <AbsoluteFill style={{opacity: o6}}>
         <Svg zoom={ZOOM}>
           <line x1={0} y1={FLOOR} x2={720} y2={FLOOR} stroke="#1d4a3a" strokeWidth={2} />
           <Person x={personX} face={walkA >= 1 ? glance : 1} walk={walking ? 1 : 0} phase={(f - land) / 2.6}
-            arms={f < land ? 'carry' : f < land + 14 ? 'dust' : 'down'} armT={f - land} lean={f < land ? 6 * down : 0} />
-          {/* dust where it lands */}
+            arms={f < land ? 'carry' : f < land + 12 ? 'dust' : 'down'} armT={f - land} lean={f < land ? 6 * down : 0} />
           {f >= land && f < land + 16 && Array.from({length: 7}, (_, i) => {
             const k = (f - land) / 16, side = i % 2 ? 1 : -1;
             return <circle key={i} cx={355 + side * (40 + 50 * k + i * 4)} cy={FLOOR - 6 - 14 * k * rand(i)} r={4 + 6 * k} fill="#9fc7b4" opacity={0.5 * (1 - k)} />;
           })}
           <Box x={f < land ? 340 + 15 * down : boxX} y={FLOOR + (f < land ? boxDrop - 60 * (1 - down) : -hopUp)} w={104} st={st} label={p.task} glow={0.5} squash={landSquash + hopSquash} />
         </Svg>
-        <Lbl st={st} text="It follows you." x={360} y={1090} o={win(S(10), E(10) + 1)} italic size={32} color={gold} />
+        <Lbl st={st} text="It follows you." x={360} y={1090} o={win(S(9), E(9) + 1)} italic size={32} color={gold} />
       </AbsoluteFill>}
 
-      {/* 7 · now vs later */}
+      {/* DISCOVERY · now vs later (closes the loop: your brain was protecting your mood) */}
       {o7 > 0 && <AbsoluteFill style={{opacity: o7}}>
         <AbsoluteFill style={{background: 'radial-gradient(circle 200px at 180px 850px, rgba(246,214,140,0.16), transparent 80%)'}} />
         <Svg zoom={ZOOM}>
@@ -269,45 +264,36 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
           <Person x={540} face={-1} o={0.6} sag={0.06 * pass} lean={5 * pass} />
           <Box x={260 + 200 * pass} y={FLOOR - Math.sin(pass * Math.PI) * 60} w={86} st={st} label={p.task} glow={0.5} />
         </Svg>
-        <Lbl st={st} text="NOW" x={180} y={500} color={gold} size={18} o={prog(f, S(11), 8)} />
-        <Lbl st={st} text="LATER" x={540} y={500} size={18} o={prog(f, S(11) + 6, 8)} />
-        <Lbl st={st} text="FUTURE YOU" x={540} y={1000} size={13} o={prog(f, W(12, 6), 8)} />
-        <Source st={st} text={p.source1} o={prog(f, S(11) + 8, 10)} />
+        <Lbl st={st} text="NOW" x={160} y={500} color={gold} size={18} o={prog(f, S(10), 8)} />
+        <Lbl st={st} text="LATER" x={560} y={500} size={18} o={prog(f, S(10) + 6, 8)} />
+        <Tag text="MOOD REPAIR" x={160} y={560} t={prog(f, W(10, 7), 7)} st={st} fs={15} color={gold} />
+        <Lbl st={st} text="FUTURE YOU" x={560} y={1000} size={13} o={prog(f, W(11, 1), 8)} />
+        <Source st={st} text={p.source1} o={prog(f, S(10) + 8, 10)} />
       </AbsoluteFill>}
 
-      {/* 8 · the 2025 study */}
+      {/* VALUE · the 2025 study */}
       {o8 > 0 && <AbsoluteFill style={{opacity: o8}}>
-        <Tag text="2025 STUDY" x={360} y={470} t={prog(f, W(13, 1), 7)} st={st} fs={20} color={gold} />
+        <Tag text="2025 STUDY" x={360} y={470} t={prog(f, W(12, 1), 7)} st={st} fs={20} color={gold} />
         <Svg>
           {Array.from({length: 1035}, (_, i) => {
             const c = i % 45, r = Math.floor(i / 45);
             const on = i < count;
-            return <circle key={i} cx={96 + c * 12} cy={530 + r * 12} r={3.6} fill={on ? gold : '#1d4a3a'} opacity={on ? (f >= S(14) ? 0.45 : 0.95) : 0.7} />;
+            return <circle key={i} cx={96 + c * 12} cy={530 + r * 12} r={3.6} fill={on ? gold : '#1d4a3a'} opacity={on ? 0.95 : 0.7} />;
           })}
         </Svg>
         <div style={{position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 64, color: gold,
-          opacity: prog(f, W(13, 5), 8)}}>{count.toLocaleString('en-US')}<span style={{fontFamily: st.mono, fontStyle: 'normal', fontSize: 16, letterSpacing: '0.24em', marginLeft: 14, color: '#9fc7b4'}}>PEOPLE</span></div>
-        {f >= S(14) && <AbsoluteFill style={{opacity: prog(f, S(14), 8)}}>
-          <Svg>
-            <rect x={140} y={968} width={440} height={8} rx={4} fill="#0b3a2a" />
-            <rect x={140} y={968} width={440 * dial} height={8} rx={4} fill={gold} opacity={0.8} />
-            <circle cx={140 + 440 * dial} cy={972} r={14} fill={gold} />
-          </Svg>
-          <Lbl st={st} text="LATER" x={140} y={1006} size={13} />
-          <Lbl st={st} text="SOON" x={580} y={1006} size={13} color={gold} />
-          <Lbl st={st} text="I'll get to it soon" x={360} y={936} italic size={24} color="#cfe6da" />
-        </AbsoluteFill>}
-        <Source st={st} text={p.source2} o={prog(f, S(13) + 8, 10)} />
+          opacity: prog(f, W(12, 5), 8)}}>{count.toLocaleString('en-US')}<span style={{fontFamily: st.mono, fontStyle: 'normal', fontSize: 16, letterSpacing: '0.24em', marginLeft: 14, color: '#9fc7b4'}}>PEOPLE</span></div>
+        <Source st={st} text={p.source2} o={prog(f, S(12) + 8, 10)} />
       </AbsoluteFill>}
 
-      {/* 9–12 · three steps: sealed cards open one by one */}
+      {/* VALUE · three steps: sealed cards open one by one */}
       {o9 > 0 && <AbsoluteFill style={{opacity: o9}}>
         {active >= 0 && <GuideGlow x={[170, 360, 550][active]} y={535} r={120} o={0.9} dim={0.2} />}
         {[0, 1, 2].map((k) => {
           const t = open[k], sx = Math.abs(Math.cos(t * Math.PI)), face = t > 0.5;
-          const inT = pop(f, S(15) + k * 5, 10, 1.08);
+          const inT = pop(f, CARDS_AT + k * 4, 10, 1.08);
           return <div key={k} style={{position: 'absolute', left: [170, 360, 550][k] - 78, top: 440, width: 156, height: 190, borderRadius: 18,
-            transform: `scale(${inT}) scaleX(${Math.max(0.02, sx)})`, opacity: f >= S(15) + k * 5 ? 1 : 0,
+            transform: `scale(${inT}) scaleX(${Math.max(0.02, sx)})`, opacity: f >= CARDS_AT + k * 4 ? 1 : 0,
             background: face ? 'rgba(2,21,16,0.92)' : '#0b3a2a', border: `1.5px solid ${face || k === active ? gold : '#2f6b55'}`,
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, boxShadow: face ? '0 0 24px rgba(232,191,104,0.2)' : 'none'}}>
             <div style={{fontFamily: st.serifItalic, fontStyle: 'italic', fontSize: face ? 46 : 70, color: gold, lineHeight: 1}}>{k + 1}</div>
@@ -315,28 +301,25 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
               : <div style={{width: 54, height: 2, background: '#2f6b55'}} />}
           </div>;
         })}
-        {/* step 1 · name it */}
         {panel(0) > 0 && <AbsoluteFill style={{opacity: panel(0)}}>
-          {feelings.slice(0, 3).map((x, i) => <Tag key={i} text={x} x={360} y={760 + i * 90} t={prog(f, W(17, [0, 1, 2][i]), 7)} st={st} fs={22} color={i === 2 ? gold : st.text} />)}
+          {feelings.slice(0, 3).map((x, i) => <Tag key={i} text={x} x={360} y={760 + i * 90} t={prog(f, W(14, i), 7)} st={st} fs={22} color={i === 2 ? gold : st.text} />)}
         </AbsoluteFill>}
-        {/* step 2 · shrink it */}
         {panel(1) > 0 && <AbsoluteFill style={{opacity: panel(1)}}>
           <Svg>
-            {f >= S(19) - 2 && <g opacity={prog(f, S(19) - 2, 8)}>
+            {f >= S(16) - 2 && <g opacity={prog(f, S(16) - 2, 8)}>
               <rect x={360 - (480 - 370 * shrink) / 2} y={770} width={480 - 370 * shrink} height={64} rx={32} fill={shrink > 0.6 ? gold : '#0b3a2a'} stroke={gold} strokeWidth={2} />
             </g>}
-            <Box x={360} y={1040} w={130 - 70 * shrink} st={st} label={shrink < 0.4 ? p.task : undefined} glow={0.3} o={prog(f, S(18), 8)} />
+            <Box x={360} y={1040} w={130 - 70 * shrink} st={st} label={shrink < 0.4 ? p.task : undefined} glow={0.3} o={prog(f, S(15), 8)} />
           </Svg>
-          <Lbl st={st} text="3 HOURS" x={360} y={802} size={22} color={st.text} o={prog(f, S(19) - 2, 8) * (1 - prog(f, W(20, 0) + 4, 6))} />
-          <Lbl st={st} text="1 PAGE" x={360} y={802} size={20} color="#021510" o={prog(f, W(20, 0) + 10, 6)} />
+          <Lbl st={st} text="3 HOURS" x={360} y={802} size={22} color={st.text} o={prog(f, S(16) - 2, 8) * (1 - prog(f, S(17) + 2, 6))} />
+          <Lbl st={st} text="1 PAGE" x={360} y={802} size={20} color="#021510" o={prog(f, S(17) + 8, 6)} />
         </AbsoluteFill>}
-        {/* step 3 · reward it */}
         {panel(2) > 0 && <AbsoluteFill style={{opacity: panel(2)}}>
           <Svg>
             <line x1={150} y1={850} x2={530} y2={850} stroke="#2f6b55" strokeWidth={4} strokeLinecap="round" />
             <line x1={150} y1={850} x2={150 + 380 * rewardRun} y2={850} stroke={gold} strokeWidth={4} strokeLinecap="round" />
             <circle cx={150 + 380 * rewardRun} cy={850} r={10} fill={gold} />
-            <g transform={`translate(572 850) scale(${rewardRun >= 1 ? pop(f, W(21, 8), 10, 1.35) : 0.75})`} opacity={rewardRun >= 1 ? 1 : 0.4}>
+            <g transform={`translate(572 850) scale(${rewardRun >= 1 ? pop(f, E(18) - 2, 10, 1.35) : 0.75})`} opacity={rewardRun >= 1 ? 1 : 0.4}>
               <path d="M0 -30 L8.8 -12 L28.5 -9.3 L14.3 4.6 L17.6 24.3 L0 15 L-17.6 24.3 L-14.3 4.6 L-28.5 -9.3 L-8.8 -12 Z" fill={rewardRun >= 1 ? gold : 'none'} stroke={gold} strokeWidth={2} />
             </g>
           </Svg>
@@ -345,29 +328,33 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
         </AbsoluteFill>}
       </AbsoluteFill>}
 
-      {/* 13 · begin: pick up the small box */}
-      {o13 > 0 && <AbsoluteFill style={{opacity: o13}}>
-        <Svg zoom={ZOOM}>
-          <line x1={0} y1={FLOOR} x2={720} y2={FLOOR} stroke="#1d4a3a" strokeWidth={2} />
-          <Person x={200 + 190 * walk13} walk={walk13 > 0 && walk13 < 1 ? 1 : 0} phase={f / 2.6} arms={lift > 0 ? 'lift' : 'down'} />
-          <Box x={440 - 18 * lift} y={FLOOR - 46 * lift} w={52} st={st} glow={0.4 + 0.6 * lift} />
+      {/* VALUE · the result: people felt more likely to get to it (self-reported, modest) */}
+      {o10 > 0 && <AbsoluteFill style={{opacity: o10}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 52, color: gold}}>
+          1,035<span style={{fontFamily: st.mono, fontStyle: 'normal', fontSize: 15, letterSpacing: '0.24em', marginLeft: 12, color: '#9fc7b4'}}>PEOPLE</span></div>
+        <Svg>
+          <rect x={140} y={808} width={440} height={8} rx={4} fill="#0b3a2a" />
+          <rect x={140} y={808} width={440 * dial} height={8} rx={4} fill={gold} opacity={0.8} />
+          <circle cx={140 + 440 * dial} cy={812} r={14} fill={gold} />
         </Svg>
-        <Tag text="MOTIVATION" x={360} y={520} t={prog(f, W(22, 4), 7)} st={st} fs={22} strike={prog(f, W(22, 6), 8)} />
-        <Tag text="START" x={360} y={610} t={prog(f, W(22, 7), 7)} st={st} fs={26} color={gold} border={gold} />
+        <Lbl st={st} text="I'll get to it soon" x={360} y={760} italic size={26} color="#cfe6da" />
+        <Lbl st={st} text="LATER" x={140} y={848} size={13} />
+        <Lbl st={st} text="SOON" x={580} y={848} size={13} color={gold} />
+        <Source st={st} text={p.source2} o={1} />
       </AbsoluteFill>}
 
-      {/* 14 · relief vs peace of mind */}
+      {/* PAYOFF · relief vs peace of mind */}
       {o14 > 0 && <AbsoluteFill style={{opacity: o14}}>
-        <Bedroom st={st} time={f >= W(24, 0) + 4 ? '10:30 PM' : '11:47 PM'} timeFlip={flip} warm={fin}>
-          <Box x={618} w={84 * (1 - 0.55 * fin)} st={st} label={fin < 0.3 ? p.task : undefined} glow={0.6 + 1.2 * fin} o={1 - prog(f, W(24, 0) + 14, 10)} squash={0.5 * fin} />
+        <Bedroom st={st} time={f >= W(21, 0) + 4 ? '10:30 PM' : '11:47 PM'} timeFlip={flip} warm={fin}>
+          <Box x={618} w={84 * (1 - 0.55 * fin)} st={st} label={fin < 0.3 ? p.task : undefined} glow={0.6 + 1.2 * fin} o={1 - prog(f, W(21, 0) + 14, 10)} squash={0.5 * fin} />
           {fin > 0 && Array.from({length: 14}, (_, i) => {
-            const k = Math.min(1, Math.max(0, (f - W(24, 0) - 6 - i) / 30));
+            const k = Math.min(1, Math.max(0, (f - W(21, 0) - 6 - i) / 30));
             return k > 0 && k < 1 ? <circle key={i} cx={618 + (rand(i + 3) - 0.5) * 80 + Math.sin(k * 6 + i) * 10} cy={FLOOR - 20 - k * 260} r={2 + rand(i) * 3} fill="#f6e2a8" opacity={1 - k} /> : null;
           })}
         </Bedroom>
       </AbsoluteFill>}
 
-      {/* 15 · CTA: send it to one person */}
+      {/* PAYOFF · CTA: send it to one person */}
       {o15 > 0 && <AbsoluteFill style={{opacity: o15}}>
         <Fireflies n={10} color="#f2c66b" top={420} bottom={1120} />
         <div style={{position: 'absolute', left: 360, top: 640, transform: `translate(-50%,-50%) translateY(${(1 - sendT) * 16}px)`, opacity: sendT,
@@ -378,7 +365,7 @@ export const Procrast01: React.FC<Procrast01Props> = (p) => {
         </div>
         <Svg>
           <line x1={150} y1={FLOOR} x2={570} y2={FLOOR} stroke="#1d4a3a" strokeWidth={2} opacity={sendT} />
-          <Box x={360} y={FLOOR - lastHop} w={60} st={st} glow={0.5} o={prog(f, S(25) + 8, 10)} squash={lastHop > 0 && lastHop < 3 ? 0.1 : 0} />
+          <Box x={360} y={FLOOR - lastHop} w={60} st={st} glow={0.5} o={prog(f, S(22) + 8, 10)} squash={lastHop > 0 && lastHop < 3 ? 0.1 : 0} />
         </Svg>
       </AbsoluteFill>}
 

@@ -1,7 +1,7 @@
 """Measure the one continuous Procrast01 voice-over, set its pauses, level it, and write the reel's timing.
 Usage: python3 -I time_procrast01.py <vo dir with raw.wav + script.json> <project root>
 Pauses (never over 0.8 s): 0.4 s between sentences of one script line, 0.6 s between lines, 0.7 s before the three turns
-(the research, the three steps, the ending). One caption per sentence: it appears on the sentence's first frame and is
+(discovery, value, payoff). One caption per sentence: it appears on the sentence's first frame and is
 gone by its last, so no caption sits in a pause. The end frame holds 2 s after the last word.
 Writes components/Procrast01/vo.ts and components/Procrast01/procrast01-vo.mp3."""
 import json, os, sys
@@ -12,14 +12,14 @@ vo_dir, root = sys.argv[1:3]
 script = json.load(open(os.path.join(vo_dir, 'script.json')))
 spoken, line_of = script['lines'], script['script_line']
 N = len(spoken)
-TURNS = {11, 16, 23}  # sentence index that starts a turn: a slightly longer breath before it
+TURNS = {3, 12, 20}  # sentence index that starts a turn: a slightly longer breath before it
 def pause_for(i, recorded):
     if i + 1 in TURNS: return 0.7
     return 0.4 if line_of[i + 1] == line_of[i] else 0.6
 
 os.makedirs(os.path.join(root, 'components/Procrast01'), exist_ok=True)
 mp3 = os.path.join(root, 'components/Procrast01/procrast01-vo.mp3')
-starts, ends, pauses, total, sil = process(vo_dir, mp3, N, pause_for, detect_d=0.3, hold=2.0)
+starts, ends, pauses, total, sil = process(vo_dir, mp3, N, pause_for, detect_d=0.2, hold=2.0)
 EXIT = 6  # caption exit animation: it starts EXIT-1 frames before the sentence ends
 lines = [{'at': word_frames(spoken[i], starts[i], ends[i]), 'out': int(round(ends[i] * FPS)) - (EXIT - 1)} for i in range(N)]
 sent = [{'s': int(round(a * FPS)), 'e': int(round(b * FPS))} for a, b in zip(starts, ends)]

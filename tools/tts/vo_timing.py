@@ -60,7 +60,7 @@ def process(vo_dir, mp3, n, pause_for, detect_d=0.3, hold=2.0, end_sec=None):
     assert all(0.3 <= p <= 0.8 for p in pauses), pauses
 
     def piece(s, e):
-        a = y[idx(s - MARGIN):idx(e + MARGIN)].copy()
+        a = y[max(0, idx(s - MARGIN)):idx(e + MARGIN)].copy()  # a take can start speaking within MARGIN of 0 s
         n_in, n_out = int(0.005 * sr), int(0.015 * sr)
         a[:n_in] *= np.linspace(0, 1, n_in); a[-n_out:] *= np.linspace(1, 0, n_out)
         return a
