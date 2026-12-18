@@ -1,4 +1,4 @@
-// Reel skill: twelve finishing techniques as reusable pieces, for any reel in the playground.
+// Reel skill: twelve finishing techniques (01–12) and nine storytelling moves (13–21) as reusable pieces, for any reel in the playground.
 // Each export is frame-pure (Remotion): pass the current frame, get the same picture every render.
 // House rules (Athar): calm and clean. Glitch is for exercise demo reels only; sound effects stay off
 // until a reel asks for them (some reels have no sound at all, just a strong hook with a story behind it).
@@ -197,4 +197,191 @@ export const NightSky: React.FC = () => (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 26% at 50% 68%, rgba(90,215,160,.17), transparent 70%)'}} />
   </>
 );
+
+/* ============================ STORYTELLING MOVES (13–21) ============================
+ * Taken as moves from a reference reel we liked, then fitted to Athar: statements only (no spoken questions),
+ * no music or sound effects, calm night look. Nothing of that reel's look, topic or branding is used. */
+
+/* 13 · Objection hook: open on what she has been told, said as a statement ---------------------- */
+/** A quote card: a small spaced label, then the statement rises line by line in serif italic. */
+export const ObjectionCard: React.FC<{
+  f: number; start: number; label: string; text: string; y?: number; mono: string; serif: string; color: string; accent: string;
+}> = ({f, start, label, text, y = 520, mono, serif, color, accent}) => {
+  const lines = text.split('/');
+  const qo = ease(f, start, 10);
+  return (
+    <div style={{position: 'absolute', left: 70, right: 70, top: y, textAlign: 'center'}}>
+      <div style={{fontFamily: mono, fontWeight: 700, fontSize: 16, letterSpacing: '0.3em', color: accent, opacity: qo}}>{label}</div>
+      <div style={{fontFamily: serif, fontStyle: 'italic', fontSize: 120, lineHeight: '90px', color: accent, opacity: 0.35 * qo, marginTop: 10}}>“</div>
+      {lines.map((l, i) => {
+        const t = ease(f, start + 8 + i * 9, 14, CURVES.out);
+        return <div key={i} style={{fontFamily: serif, fontStyle: 'italic', fontWeight: 500, fontSize: 46, lineHeight: '58px', color,
+          opacity: t, transform: `translateY(${(1 - t) * 24}px)`}}>{l}</div>;
+      })}
+    </div>
+  );
+};
+
+/* 14 · Validate, then reframe: agree first, then mark the one mistaken word --------------------- */
+/** A line of words; `mark` (word index) gets a gold underline that draws at `at`, and its colour turns gold. */
+export const MarkedLine: React.FC<{
+  f: number; text: string; mark: number; at: number; family: string; size?: number; color: string; accent: string; strike?: boolean;
+}> = ({f, text, mark, at, family, size = 50, color, accent, strike}) => {
+  const t = ease(f, at, 14, CURVES.inOut);
+  return (
+    <span style={{fontFamily: family, fontSize: size, color}}>
+      {text.split(' ').map((w, i) => (
+        <span key={i} style={{position: 'relative', display: 'inline-block', marginRight: '0.28em', color: i === mark && t > 0.5 ? accent : undefined}}>
+          {w}
+          {i === mark && <span style={{position: 'absolute', left: 0, height: 4, borderRadius: 2, width: `${100 * t}%`, background: accent,
+            boxShadow: `0 0 12px ${accent}`, ...(strike ? {top: '52%'} : {bottom: -6})}} />}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+/* 15 · The word becomes the object: the word breaks into light that gathers into its symbol ---------- */
+/** Points on a circle / crescent outline (and inside it, for a filled look), for particles to gather into. */
+export const circlePts = (cx: number, cy: number, r: number, n: number) =>
+  Array.from({length: n}, (_, i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2; const k = i % 3 === 0 ? 1 : 0.62 + 0.3 * rand(i + 400);
+    return {x: cx + Math.cos(a) * r * k, y: cy + Math.sin(a) * r * k}; });
+export const crescentPts = (cx: number, cy: number, r: number, n: number) =>
+  Array.from({length: n}, (_, i) => {
+    // fill the crescent: outer disc minus a disc offset to the right
+    for (let k = 0; k < 40; k++) {
+      const a = rand(i * 41 + k) * Math.PI * 2, d = Math.sqrt(rand(i * 43 + k + 7)) * r;
+      const x = Math.cos(a) * d, y = Math.sin(a) * d;
+      if (Math.hypot(x - r * 0.45, y + r * 0.12) > r * 0.82) return {x: cx + x, y: cy + y};
+    }
+    return {x: cx - r * 0.8, y: cy};
+  });
+/**
+ * Particles start spread over the word's box (x, y, w, h) while the word fades out, then fly to `to` points.
+ * Draw inside an <svg>. Pair with the word itself as text that fades over [start, start+10].
+ */
+export const WordToShape: React.FC<{f: number; start: number; dur?: number; box: {x: number; y: number; w: number; h: number}; to: {x: number; y: number}[]; color: string}> = ({
+  f, start, dur = 40, box, to, color,
+}) => {
+  if (f < start) return null;
+  return (
+    <g>
+      {to.map((q, i) => {
+        const d = (i % 9) * 1.6; // a soft stagger
+        const t = ease(f, start + d, dur, CURVES.inOut);
+        const sx = box.x + rand(i * 5 + 1) * box.w, sy = box.y + rand(i * 5 + 2) * box.h;
+        const swirl = Math.sin(t * Math.PI) * (rand(i * 5 + 3) - 0.5) * 120; // a curved path, not a straight line
+        const x = sx + (q.x - sx) * t + swirl, y = sy + (q.y - sy) * t;
+        const o = interpolate(f, [start, start + 4], [0, 1], clamp);
+        return <circle key={i} cx={x} cy={y} r={1.6 + rand(i + 77) * 1.6} fill={color} opacity={o * (0.65 + 0.35 * rand(i + 9))} />;
+      })}
+    </g>
+  );
+};
+
+/* 16 · Morph instead of cut: one shape turns into the next, so the idea carries ---------------------- */
+/** A rounded rectangle sampled by angle from its centre (a circle when r = w/2 = h/2). Convex shapes morph cleanly. */
+export const rrectPts = (cx: number, cy: number, w: number, h: number, r: number, n = 96) =>
+  Array.from({length: n}, (_, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a);
+    const hw = w / 2, hh = h / 2, rr = Math.min(r, hw, hh);
+    // march out along the ray until we leave the rounded rect
+    let lo = 0, hi = Math.hypot(hw, hh) + 1;
+    for (let k = 0; k < 24; k++) {
+      const m = (lo + hi) / 2, x = Math.abs(dx * m), y = Math.abs(dy * m);
+      const qx = Math.max(x - (hw - rr), 0), qy = Math.max(y - (hh - rr), 0);
+      const inside = x <= hw && y <= hh && Math.hypot(qx, qy) <= rr;
+      if (inside) lo = m; else hi = m;
+    }
+    return {x: cx + dx * lo, y: cy + dy * lo};
+  });
+/** Mixes a list of shapes: `t` runs 0 → shapes.length-1 (0 = first shape, 1 = second, ...). */
+export const morphPts = (shapes: {x: number; y: number}[][], t: number) => {
+  const i = Math.max(0, Math.min(shapes.length - 2, Math.floor(t))), k = Math.max(0, Math.min(1, t - i));
+  return shapes[i].map((p, j) => ({x: p.x + (shapes[i + 1][j].x - p.x) * k, y: p.y + (shapes[i + 1][j].y - p.y) * k}));
+};
+export const ptsPath = (pts: {x: number; y: number}[]) => 'M' + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L') + 'Z';
+
+/* 17 · Logic chain: each statement is a link, and the last link is where she stands ------------------- */
+/** Vertical chain of links that light one after another; the last one glows gold. Draw inside an <svg>. */
+export const ChainLinks: React.FC<{f: number; start: number; n: number; gap?: number; x?: number; y: number; step?: number; dim: string; accent: string}> = ({
+  f, start, n, gap = 16, x = 360, y, step = 110, dim, accent,
+}) => (
+  <g>
+    {Array.from({length: n}, (_, i) => {
+      const t = ease(f, start + i * gap, 12, CURVES.overshoot);
+      const last = i === n - 1, cy = y + i * step;
+      const c = last ? accent : dim;
+      return (
+        <g key={i} opacity={Math.min(1, t * 1.4)} transform={`translate(${x} ${cy}) scale(${0.6 + 0.4 * t}) translate(${-x} ${-cy})`}>
+          {last && <rect x={x - 70} y={cy - 46} width={140} height={92} rx={46} fill={accent} opacity={0.18} style={{filter: 'blur(14px)'}} />}
+          <rect x={x - 46} y={cy - 64} width={92} height={128} rx={46} fill="none" stroke={c} strokeWidth={last ? 9 : 7} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/* 18 · Āyah / duʿāʾ, word by word: whole Arabic words, right to left, each with its meaning ------------- */
+/**
+ * Lays out `words` right-to-left (first word on the right). Each word lights gold in turn and its English
+ * gloss fades in under it. Whole words only, never split letters, so the Arabic stays joined.
+ */
+export const WordGloss: React.FC<{
+  f: number; start: number; step?: number; words: {ar: string; en: string}[]; y: number; arabic: string; latin: string; color: string; accent: string; size?: number;
+}> = ({f, start, step = 16, words, y, arabic, latin, color, accent, size = 76}) => (
+  <div dir="rtl" style={{position: 'absolute', left: 30, right: 30, top: y, display: 'flex', justifyContent: 'center', gap: 34}}>
+    {words.map((w, i) => {
+      const t = ease(f, start + i * step, 12);
+      const on = f >= start + i * step && f < start + (i + 1) * step + 6;
+      return (
+        <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <div lang="ar" style={{fontFamily: arabic, fontWeight: 700, fontSize: size, lineHeight: 1.5, color: on || i === words.length - 1 && t >= 1 ? accent : color,
+            opacity: 0.35 + 0.65 * t, textShadow: on ? `0 0 18px ${accent}` : 'none'}}>{w.ar}</div>
+          <div dir="ltr" style={{fontFamily: latin, fontStyle: 'italic', fontSize: 26, color, opacity: t, transform: `translateY(${(1 - t) * 10}px)`}}>{w.en}</div>
+        </div>
+      );
+    })}
+  </div>
+);
+
+/* 19 · Series header bar: the same small bar every episode, so she knows where she is ------------------ */
+/** A top bar "BRAND · SERIES" plus a number slot that rolls from `from` to `to` at `at` (or shows `to`). */
+export const SeriesBar: React.FC<{f: number; at?: number; brand: string; series: string; from?: string; to: string; mono: string; color: string; accent: string; top?: number}> = ({
+  f, at = 0, brand, series, from, to, mono, color, accent, top = 64,
+}) => {
+  const t = from == null ? 1 : ease(f, at, 12, CURVES.inOut);
+  return (
+    <div style={{position: 'absolute', left: 60, right: 60, top, height: 46, display: 'flex', alignItems: 'center', gap: 16, fontFamily: mono, fontWeight: 700,
+      fontSize: 16, letterSpacing: '0.26em', color, borderBottom: `1px solid ${accent}55`}}>
+      <span style={{color: accent}}>{brand}</span><span style={{opacity: 0.5}}>·</span><span>{series}</span>
+      <span style={{marginLeft: 'auto', position: 'relative', height: 24, width: 56, overflow: 'hidden', color: accent}}>
+        {from != null && <span style={{position: 'absolute', right: 0, transform: `translateY(${-t * 26}px)`, opacity: 1 - t}}>{from}</span>}
+        <span style={{position: 'absolute', right: 0, transform: `translateY(${(1 - t) * 26}px)`, opacity: t}}>{to}</span>
+      </span>
+    </div>
+  );
+};
+
+/* 20 · Cosmos → you → app: one push-in from the sky to her life to the screen ----------------------- */
+/**
+ * A chain of push-ins. Each stage zooms on past the camera (×`zoom`) as it leaves; the next stage always covers
+ * the frame (it settles from 1.25× to 1×) and opens through a round window that grows from the focus point,
+ * so no frame edge ever shows. Returns per stage {s, o, r}: scale, opacity, and window radius in px (undefined = no window).
+ */
+export const pushChain = (f: number, starts: number[], dur = 26, zoom = 3.2) =>
+  starts.map((st, i) => {
+    const inT = i === 0 ? 1 : ease(f, st - dur, dur, CURVES.inOut); // arriving
+    const outT = i === starts.length - 1 ? 0 : ease(f, starts[i + 1] - dur, dur, CURVES.inOut); // leaving
+    const s = (1 + 0.25 * (1 - inT)) * Math.pow(zoom, outT);
+    return {s, o: i === 0 ? 1 : Math.min(1, inT * 3), r: inT < 1 ? 40 + 1500 * inT * inT : undefined};
+  });
+/** CSS mask for a pushChain window around (x, y). */
+export const pushWindow = (r: number | undefined, x = 360, y = 640) =>
+  r == null ? undefined : `radial-gradient(circle at ${x}px ${y}px, black ${r}px, transparent ${r + 260}px)`;
+
+/* 21 · Title last, and loop: the name arrives at the end, and the last frame matches the first --------- */
+/** 0 → 1 over the last `len` frames: cross back to the reel's opening composition so the replay is seamless. */
+export const loopMix = (f: number, total: number, len = 14) => ease(f, total - len, len - 1, CURVES.inOut);
+
 export {prog};

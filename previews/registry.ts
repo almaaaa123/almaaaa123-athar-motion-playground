@@ -159,7 +159,7 @@ export const MOTIONS: Entry[] = [
   },
   {
     meta: reelSkillMeta, component: ReelSkill, defaults: reelSkillDefaults, looks: reelSkillLooks, onlyLooks: ['athar-night'],
-    technique: 'Reel skill: twelve finishing techniques, 3 s each, all reusable from components/shared/reelSkill.tsx: easing, motion blur, pullback, parallax, match cut, track matte, wipe, glitch (exercise demo reels only), mask reveal, split text, grain and glow (sound effects off until a reel asks).',
+    technique: 'Reel skill: twelve finishing techniques and nine storytelling moves, 3 s each, all reusable from components/shared/reelSkill.tsx. Finishing: easing, motion blur, pullback, parallax, match cut, track matte, wipe, glitch (exercise demo reels only), mask reveal, split text, grain and glow (sound effects off until a reel asks). Storytelling: objection hook (a statement, never a spoken question), validate then reframe, word becomes object, morph instead of cut, logic chain, word-by-word Arabic gloss, series bar, cosmos → you → app push-in, and title last with a seamless loop.',
     fields: [
       {key: 'matteWord', label: '06 Track matte word', kind: 'text'},
       {key: 'exerciseA', label: '08 Glitch: exercise before', kind: 'text'},
@@ -169,6 +169,13 @@ export const MOTIONS: Entry[] = [
       {key: 'splitLine', label: '10 Split text line', kind: 'text'},
       {key: 'stops', label: '12 Glow: three pills', kind: 'text'},
       {key: 'grain', label: '11 Grain strength', kind: 'number', min: 0, max: 0.2, step: 0.01},
+      {key: 'objectionLabel', label: '13 Objection: label', kind: 'text'},
+      {key: 'objection', label: '13 Objection: what she was told (/ = new line)', kind: 'text'},
+      {key: 'reframe', label: '14 Reframe line (gold)', kind: 'text'},
+      {key: 'objectWord', label: '15 Word that becomes the circle', kind: 'text'},
+      {key: 'chain', label: '17 Logic chain: four links (comma separated)', kind: 'text'},
+      {key: 'series', label: '19 Series name', kind: 'text'},
+      {key: 'title', label: '21 Title that arrives last', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },

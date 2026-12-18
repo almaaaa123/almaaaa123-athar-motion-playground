@@ -4,10 +4,12 @@ import {clamp, pop, rand} from '../shared/anim';
 import {Host} from '../shared/Host';
 import {Crescent, Fireflies, StarField, Tree} from '../shared/looks';
 import {Cap, Stage, stageFor, Tag} from '../shared/paths';
+import {FONT_AR} from '../shared/fonts';
 import {
-  CURVES, DEPTH, ease, Glitch, Grain, GuideGlow, MaskReveal, matchCut, MotionBlur, NightSky, Parallax, pullback, speedOf, splitTimes, TextMatte, Wipe,
+  ChainLinks, circlePts, CURVES, DEPTH, ease, Glitch, Grain, GuideGlow, loopMix, MarkedLine, MaskReveal, matchCut, morphPts, MotionBlur, NightSky,
+  ObjectionCard, Parallax, ptsPath, pullback, pushChain, pushWindow, rrectPts, SeriesBar, speedOf, splitTimes, TextMatte, Wipe, WordGloss, WordToShape,
 } from '../shared/reelSkill';
-import {CHAPTER, CHAPTERS, ReelSkillProps} from './config';
+import {AYAH, CHAPTER, CHAPTERS, ReelSkillProps} from './config';
 
 const HILL_D = 'M-200 1050 C140 1018 250 1000 360 1000 C470 1000 580 1018 920 1050 L920 1280 L-200 1280Z';
 
@@ -55,8 +57,11 @@ export const ReelSkill: React.FC<ReelSkillProps> = (p) => {
   const ch = Math.min(CHAPTERS.length - 1, Math.floor(f / CHAPTER));
   const base = ch * CHAPTER;
   const t = f - base; // frame inside the chapter
-  const fadeIn = interpolate(t, [0, 6], [0, 1], clamp);
+  const fadeIn = ch === CHAPTERS.length - 1 ? 1 : interpolate(t, [0, 6], [0, 1], clamp); // the loop chapter opens on its own last frame
   const [name, note] = CHAPTERS[ch];
+  // hooks stay at the top (never inside a chapter's case)
+  const pts = React.useMemo(() => circlePts(360, 640, 140, 320), []);
+  const shapes = React.useMemo(() => [rrectPts(360, 640, 250, 190, 16), rrectPts(360, 640, 190, 350, 32), rrectPts(360, 640, 250, 250, 125)], []);
 
   const scene = (() => {
     switch (ch) {
@@ -236,7 +241,7 @@ export const ReelSkill: React.FC<ReelSkillProps> = (p) => {
           </AbsoluteFill>
         );
       }
-      default: { // glow: the light leads the eye from pill to pill
+      case 11: { // glow: the light leads the eye from pill to pill
         const stops = p.stops.split(',').map((s) => s.trim());
         const ys = [520, 650, 780];
         const k1 = ease(t, 28, 12, CURVES.inOut), k2 = ease(t, 56, 12, CURVES.inOut);
@@ -248,6 +253,151 @@ export const ReelSkill: React.FC<ReelSkillProps> = (p) => {
             {stops.slice(0, 3).map((s, i) => <Tag key={i} text={s} x={360} y={ys[i]} t={1} st={st} fs={22} color={on(i) > 0.5 ? gold : st.text} />)}
             <GuideGlow x={360} y={y} r={150} o={ease(t, 4, 14)} />
             <Lbl st={st} text="SOUND EFFECTS · OFF" x={360} y={1000} />
+          </AbsoluteFill>
+        );
+      }
+      /* ---------------- storytelling moves ---------------- */
+      case 12: { // objection hook: what she has been told, as a statement; the bridge is a statement too
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <StarField n={60} color="#eafff4" maxY={1100} />
+            <ObjectionCard f={t} start={4} label={p.objectionLabel} text={p.objection} y={380} mono={st.mono} serif={st.serifItalic} color={st.text} accent={gold} />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 800, textAlign: 'center', fontFamily: st.serif, fontWeight: 600, fontSize: 34, color: gold,
+              opacity: ease(t, 52, 12)}}>Here's what that misses.</div>
+          </AbsoluteFill>
+        );
+      }
+      case 13: { // validate, then reframe: agree, mark the mistaken word, give the true line
+        const words = p.objection.replace('/', ' ').split(' ');
+        const mark = Math.max(0, words.length - 1); // the last word is the one that is wrong
+        const row = (y: number, at: number, node: React.ReactNode) => (
+          <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', opacity: ease(t, at, 10), transform: `translateY(${(1 - ease(t, at, 12, CURVES.out)) * 16}px)`}}>{node}</div>
+        );
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            {row(400, 4, <span style={{fontFamily: st.serif, fontSize: 34, color: '#9fc7b4'}}>That sounds fair.</span>)}
+            {row(480, 14, <MarkedLine f={t} text={words.join(' ')} mark={mark} at={30} family={st.serifItalic} size={40} color={st.text} accent={gold} />)}
+            {row(620, 46, <span style={{fontFamily: st.serif, fontSize: 34, color: '#9fc7b4'}}>It hides one mistake.</span>)}
+            {row(700, 60, <span style={{fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 50, color: gold}}>{p.reframe}</span>)}
+          </AbsoluteFill>
+        );
+      }
+      case 14: { // word becomes object: the word breaks into light and gathers into a circle
+        const box = {x: 200, y: 590, w: 320, h: 100};
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 588, textAlign: 'center', fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500,
+              fontSize: 96, lineHeight: '104px', color: gold, opacity: 1 - ease(t, 18, 10)}}>{p.objectWord}</div>
+            <svg width={720} height={1280} style={{position: 'absolute'}}>
+              <WordToShape f={t} start={18} dur={40} box={box} to={pts} color={gold} />
+              <circle cx={360} cy={640} r={140} fill="none" stroke={gold} strokeWidth={10} opacity={ease(t, 60, 14)} style={{filter: `drop-shadow(0 0 14px ${gold})`}} />
+            </svg>
+          </AbsoluteFill>
+        );
+      }
+      case 15: { // morph, not cut: the box becomes the phone becomes the circle
+        const k = ease(t, 8, 30, CURVES.inOut) + ease(t, 48, 30, CURVES.inOut);
+        const names = ['BOX', 'PHONE', 'CIRCLE'];
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <svg width={720} height={1280} style={{position: 'absolute'}}>
+              <path d={ptsPath(morphPts(shapes, k))} fill="rgba(232,191,104,0.07)" stroke={gold} strokeWidth={7} strokeLinejoin="round" style={{filter: `drop-shadow(0 0 10px ${gold}88)`}} />
+            </svg>
+            {names.map((n, i) => <Lbl key={n} st={st} text={n} x={200 + i * 160} y={920} color={Math.abs(k - i) < 0.5 ? gold : '#4f7b68'} />)}
+          </AbsoluteFill>
+        );
+      }
+      case 16: { // logic chain: each statement is a link; the last link is where she stands
+        const lines = p.chain.split(',').map((s) => s.trim()).slice(0, 4);
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <svg width={720} height={1280} style={{position: 'absolute'}}>
+              <ChainLinks f={t} start={6} n={lines.length} gap={16} x={190} y={420} step={118} dim="#5f8f7a" accent={gold} />
+            </svg>
+            {lines.map((l, i) => {
+              const last = i === lines.length - 1;
+              return <div key={i} style={{position: 'absolute', left: 270, top: 420 + i * 118 - 22, opacity: ease(t, 10 + i * 16, 10), fontFamily: last ? st.serifItalic : st.serif,
+                fontStyle: last ? 'italic' : 'normal', fontWeight: last ? 600 : 500, fontSize: last ? 40 : 32, color: last ? gold : st.text, whiteSpace: 'nowrap'}}>{l}</div>;
+            })}
+          </AbsoluteFill>
+        );
+      }
+      case 17: { // word-by-word gloss: whole Arabic words, right to left, each with its meaning
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <StarField n={50} color="#eafff4" maxY={1100} />
+            <Lbl st={st} text={AYAH.ref} x={360} y={420} color={gold} size={16} />
+            <WordGloss f={t} start={10} step={20} words={AYAH.words} y={500} arabic={FONT_AR.amiri} latin={st.serifItalic} color={st.text} accent={gold} size={80} />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 800, textAlign: 'center', fontFamily: st.serifItalic, fontStyle: 'italic', fontSize: 34, color: '#cfe6da',
+              opacity: ease(t, 74, 10)}}>“My Lord, increase me in knowledge.”</div>
+          </AbsoluteFill>
+        );
+      }
+      case 18: { // series bar: same bar every episode, only the number rolls
+        const filled = t >= 30 ? 3 : 2;
+        return (
+          <AbsoluteFill>
+            <NightSky />
+            <SeriesBar f={t} at={30} brand="ATHAR" series={p.series} from="02" to="03" mono={st.mono} color={st.text} accent={gold} top={300} />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 150,
+              lineHeight: '160px', color: gold}}>{t >= 30 ? 'Day 3' : 'Day 2'}</div>
+            <svg width={720} height={1280} style={{position: 'absolute'}}>
+              {Array.from({length: 7}, (_, i) => {
+                const on = i < filled, x = 168 + i * 64;
+                const pk = i === 2 ? pop(t, 30, 10, 1.4) : 1;
+                return <circle key={i} cx={x} cy={760} r={22 * (on ? pk : 1)} fill={on ? gold : 'none'} stroke={on ? gold : '#2e6150'} strokeWidth={3} />;
+              })}
+            </svg>
+            <Lbl st={st} text="SAME BAR · EVERY EPISODE" x={360} y={880} />
+          </AbsoluteFill>
+        );
+      }
+      case 19: { // cosmos → you → app: one push-in from the sky to her life to the screen
+        const [a, b, c] = pushChain(t, [0, 34, 66], 26, 3.2);
+        // the incoming stage opens through a round window that grows from the focus, so no frame edge shows
+        const layer = (q: {s: number; o: number; r?: number}, node: React.ReactNode) => {
+          const m = pushWindow(q.r);
+          return <AbsoluteFill style={{transform: `scale(${q.s})`, transformOrigin: '360px 640px', opacity: q.o, WebkitMaskImage: m, maskImage: m}}>{node}</AbsoluteFill>;
+        };
+        const stage = t < 21 ? 0 : t < 53 ? 1 : 2;
+        return (
+          <AbsoluteFill>
+            {layer(a, <AbsoluteFill><NightSky /><StarField n={120} color="#eafff4" maxY={1280} /><Crescent x={360} y={640} r={60} color={gold} /></AbsoluteFill>)}
+            {b.o > 0 && layer(b, <Night glow={1} />)}
+            {c.o > 0 && layer(c, (
+              <AbsoluteFill style={{background: '#021510'}}>
+                <svg width={720} height={1280} style={{position: 'absolute'}}>
+                  <rect x={230} y={380} width={260} height={520} rx={40} fill="#05291f" stroke="#cfe6da" strokeWidth={4} />
+                  <circle cx={360} cy={600} r={80} fill="none" stroke="#1f4a3a" strokeWidth={14} />
+                  <circle cx={360} cy={600} r={80} fill="none" stroke={gold} strokeWidth={14} strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 80 * ease(t, 66, 20)} 999`} transform="rotate(-90 360 600)" />
+                  <text x={360} y={760} textAnchor="middle" fontFamily={st.mono} fontWeight={700} fontSize={18} letterSpacing="0.2em" fill={gold}>DAY 3</text>
+                </svg>
+              </AbsoluteFill>
+            ))}
+            {['COSMOS', 'YOU', 'APP'].map((n, i) => <Lbl key={n} st={st} text={n} x={200 + i * 160} y={1040} color={stage === i ? gold : '#4f7b68'} />)}
+          </AbsoluteFill>
+        );
+      }
+      default: { // title last, then loop: the name arrives at the end; the last frame is the first frame
+        const back = loopMix(t, CHAPTER, 16);
+        const titleOut = ease(t, 60, 10);
+        return (
+          <AbsoluteFill>
+            <Night glow={0.8} />
+            <AbsoluteFill style={{opacity: 1 - titleOut}}>
+              <AbsoluteFill style={{background: 'rgba(1,10,7,0.5)', opacity: ease(t, 8, 10)}} />
+              <MaskReveal f={t} start={18} y={620} height={110} line={gold} lineW={420}>
+                <span style={{fontFamily: st.serifItalic, fontStyle: 'italic', fontWeight: 500, fontSize: 74, color: gold}}>{p.title}</span>
+              </MaskReveal>
+              <Lbl st={st} text="THE TITLE ARRIVES LAST" x={360} y={470} o={ease(t, 30, 10)} />
+            </AbsoluteFill>
+            <Lbl st={st} text="LAST FRAME = FIRST FRAME" x={360} y={1040} color={gold} o={back} />
           </AbsoluteFill>
         );
       }
