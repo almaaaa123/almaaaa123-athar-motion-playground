@@ -38,7 +38,7 @@ IPA = {
     'ibadah': 'iːbˈɑːdə',  # ee-BAA-duh
     'suhoor': 'sʊˈhuːr',
     'quran': 'kʊrˈɑːɑn',  # Alma's recording 2026-12-18: qu-RAA-an, a clear short u and a long aa (she picked B)
-    'dhuhr': 'ðˈʊhʊr',  # Alma's recording 2026-12-18: DHU-hur, dh as in "this", rolled r (she picked B)
+    'dhuhr': 'ðˈʊhʊɹ',  # Alma's recording 2026-12-18: DHU-hur, dh as in "this", English r (she picked A after hearing the reel)
     'niyyah': 'nˈijjɑh',
     'deen': 'dˈiːn',
     'kinesiologist': 'kɪnˌiːsiˈɑːləʤɪst',
