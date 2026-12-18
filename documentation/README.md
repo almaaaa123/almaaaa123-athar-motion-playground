@@ -12,6 +12,7 @@
 | [Motion08.md](Motion08.md) | Reel D: new path, old path closes |
 | [Ramadan01.md](Ramadan01.md) | Our first Athar reel: the Ramadan teaser built from Motions 05–08 |
 | [Habit01.md](Habit01.md) | Athar reel: one circle a day (show up small, never miss twice), 65.7 s with voice-over |
+| [Procrast01.md](Procrast01.md) | Explainer for everyone: the box that follows you (why we procrastinate, three steps out), 76.6 s with voice-over |
 | [ReelSkill.md](ReelSkill.md) | Reel skill: twelve finishing techniques as a reusable kit, with a 36 s demo |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |
 | [IMPROVEMENTS.md](IMPROVEMENTS.md) | Remaining gaps, workflow upgrades, design principles |

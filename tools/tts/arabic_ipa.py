@@ -42,6 +42,9 @@ IPA = {
     'niyyah': 'nˈijjɑh',
     'deen': 'dˈiːn',
     'kinesiologist': 'kɪnˌiːsiˈɑːləʤɪst',
+    # researchers' names (Procrast01, 2026-12-18): check clip sent to Alma, version A until she picks
+    'sirois': 'sɪɹwˈɑː',  # Fuschia Sirois: see-RWAH
+    'pychyl': 'pˈɪtʃəl',  # Timothy Pychyl: PITCH-ul
 }
 _WORD = re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(IPA, key=len, reverse=True)) + r")\b", re.I)
 
@@ -79,7 +82,7 @@ def to_phonemes(text: str, phonemize, only=None) -> str:
 
 # Words with no English spelling that the voice says right: these go to the engine as IPA,
 # even in reels that otherwise send phonetic spellings ("Dhuhur" reads "dyoo-her"; "Qur-aan" reads "kwer-aan").
-IPA_OVER_SPELL = ('quran', 'dhuhr')
+IPA_OVER_SPELL = ('quran', 'dhuhr', 'sirois', 'pychyl')
 
 
 def tts_phonemes(text: str, phonemize) -> str:

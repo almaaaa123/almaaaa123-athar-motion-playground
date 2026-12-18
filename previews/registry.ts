@@ -11,6 +11,7 @@ import {Motion08, motion08Defaults, motion08Meta, motion08Looks} from '../compon
 import {Ramadan01, ramadan01Defaults, ramadan01Meta, ramadan01Looks} from '../components/Ramadan01';
 import {ReelSkill, reelSkillDefaults, reelSkillMeta, reelSkillLooks} from '../components/ReelSkill';
 import {Habit01, habit01Defaults, habit01Meta, habit01Looks} from '../components/Habit01';
+import {Procrast01, procrast01Defaults, procrast01Meta, procrast01Looks} from '../components/Procrast01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -182,6 +183,19 @@ export const MOTIONS: Entry[] = [
       {key: 'keyword', label: 'Comment keyword', kind: 'text'},
       {key: 'brand', label: 'Brand line', kind: 'text'},
       {key: 'source', label: 'Study source', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: procrast01Meta, component: Procrast01, defaults: procrast01Defaults, looks: procrast01Looks, onlyLooks: ['athar-night'],
+    technique: 'Psychology explainer for everyone (no host): the box that follows you. The avoided task sits at the foot of the bed, the brain looks for an exit, the phone scroll with motion blur and a LATER stamp, a relief meter that drains, then the box scene (set it down, walk away, it hops after you). Sirois & Pychyl 2013 as a NOW/LATER split where the future self inherits the box; Garg, Shelat & Schooler 2025 as 1,035 dots and a modest dial toward "soon". Open loop: three sealed cards open (name it, shrink it, reward it). Ending: the box dissolves into light, 11:47 becomes 10:30. One CTA: send it to one person. Kokoro af_heart voice-over, one continuous take.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'task', label: 'Label on the box', kind: 'text'},
+      {key: 'feelings', label: 'Three feelings (comma separated)', kind: 'text'},
+      {key: 'steps', label: 'Three step cards (comma separated)', kind: 'text'},
+      {key: 'source1', label: 'Source 1', kind: 'text'},
+      {key: 'source2', label: 'Source 2', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
