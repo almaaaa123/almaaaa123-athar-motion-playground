@@ -162,8 +162,10 @@ export const Ramadan01: React.FC<Ramadan01Props> = (p) => {
 
   // ---------- scene 5–6 ----------
   const wide = f >= B.wide;
-  const flipT = f - B.flip;
-  const squash = flipT < 0 ? 1 : flipT < 3 ? 1 - 0.95 * (flipT / 3) : flipT < 7 ? 0.05 + 0.95 * ((flipT - 3) / 4) : 1;
+  // the bubble folds flat as "Maybe next year." ends, stays folded (unreadable) through the pause,
+  // and opens with the new words on the first frame of "This Ramadan…"
+  const flipT = f - B.flip, openT = f - B.unflip;
+  const squash = flipT < 0 ? 1 : flipT < 3 ? 1 - 0.95 * (flipT / 3) : openT < 0 ? 0.05 : openT < 4 ? 0.05 + 0.95 * (openT / 4) : 1;
   const bubbleText = flipT >= 3 ? p.bubbleTo : p.bubbleFrom;
   const bubbleS = pop(f, B.bubble, 8, 1.1) * (1 - prog(f, B.bubbleOut, 8));
   const typed = p.keyword.slice(0, Math.round(interpolate(f, B.typing, [0, p.keyword.length], clamp)));

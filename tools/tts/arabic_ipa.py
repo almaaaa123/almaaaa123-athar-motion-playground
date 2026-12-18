@@ -5,6 +5,28 @@ Rules for this voice (Kokoro): no plain `a` (reads "ay") -> use ɑ; no ʔ (reads
 stress mark before doubled consonants; split doubled w with a space; stress right before the vowel in clusters."""
 import re
 
+# Phonetic SPELLINGS sent as plain text (the reel voice setup, 2026-12-17). Used by reels whose script is voiced
+# as one continuous generation. Two differ from the setup as written, because Kokoro misreads them:
+#  "ee-BAA-duh" in capitals is spelled out letter by letter (B-A-A), so it goes lowercase;
+#  "A-thar" is read "AY-thar", so it is "Aa-thar" (the open "ah" of Alma's A-thaar).
+# "Qur-aan" is read "kwer-aan" (check before using it; "Koor-aan" is closer).
+SPELL = {
+    'ibadah': 'ee-baa-duh',
+    'ramadan': 'Ramadaan',
+    'iftar': 'iftaar',
+    'athar': 'Aa-thar',
+    'suhoor': 'su-hoor',
+    'qada': 'qa-daa',
+    'dua': 'du-aa',
+    'quran': 'Qur-aan',
+}
+_SPELL_RE = re.compile(r"\b(" + "|".join(SPELL) + r")\b", re.I)
+
+
+def respell(text: str) -> str:
+    """Swap each Arabic word for its phonetic spelling; the on-screen text keeps the normal spelling."""
+    return _SPELL_RE.sub(lambda m: SPELL[m.group(1).lower()], text)
+
 IPA = {
     'allah': 'ɑˈllɑːh',
     'athar': 'ˈɑθɑr',  # A-thar

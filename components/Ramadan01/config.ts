@@ -59,20 +59,15 @@ export const ramadan01Meta = {
   width: 720,
   height: 1280,
   beats: {
-    // captions are timed to the Kokoro voice-over (tools/tts/time_ramadan01.py → vo.ts)
+    // ONE continuous Kokoro recording (tools/tts/time_ramadan01.py → vo.ts). Every caption appears on the frame its
+    // spoken line starts and is gone by the frame it ends; every scene beat is measured from the voice:
+    // scene 1: one walk per past year, the year turns gold on "the one" (yearAt, walks, thisYear, counterOut)
+    // scene 2: goal pills land as they are said, the last struck on "iftar" (walk5, goals, strike)
+    // scene 3: "But imagine": dive into the tree's glow → the maze and its planned route (dive … stops)
+    // scene 4: glowing footprints walk the route, 30 nights (walk6, nightsIn)
+    // scene 5: back on the hill; "Maybe next year." bubble flips on "This Ramadan" (glowOut, wide, bubble, flip)
+    // scene 6: CTA (box, typing, ready, chip, post, posted, heart, brand); the end frame holds to 38.0 s
     lines: VO_LINES,
-    // scene 1: one walk per past year, each a little faster; it fades before the tree
-    walks: [[2, 26], [30, 50], [54, 70], [74, 94]] as [number, number][],
-    yearAt: [0, 30, 54, 74],
-    thisYear: 104, // year turns gold, tags THIS YEAR + IN N DAYS
-    counterOut: 186,
-    // scene 2: goals drop in as they are said; each one slows the next walk
-    walk5: 190, // starts with the first goal
-    // scene 3: dive into the tree's glow → the planned route
-    // scene 4: glowing footprints walk the route, 30 nights
-    // scene 5: bubble flip
-    // scene 6: CTA, slowed down (authority → reciprocity → low friction → real urgency → see it done)
-    // everything from the goals on follows the voice (goals, strike, dive, maze, walk, glow, bubble flip, CTA): see vo.ts
     ...VO_BEATS,
   },
 };
