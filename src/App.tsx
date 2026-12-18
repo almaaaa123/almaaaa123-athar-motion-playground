@@ -10,7 +10,7 @@ type Compare = 'off' | 'side' | 'wipe' | 'overlay';
 const hot = (window as any).claude?.hot;
 
 // Frame used for each sidebar thumbnail
-const THUMB = [60, 45, 140, 70, 300, 92, 50, 150, 560];
+const THUMB = [60, 45, 140, 70, 300, 92, 50, 150, 560, 490];
 
 export const App: React.FC = () => {
   const [sel, setSel] = useState(0);
@@ -139,7 +139,7 @@ export const App: React.FC = () => {
           <button key={x.meta.id} className={i === sel ? 'item on' : 'item'} onClick={() => select(i)} aria-pressed={i === sel}>
             <Thumbnail component={x.component} inputProps={props[i]} frameToDisplay={THUMB[i]} durationInFrames={x.meta.durationInFrames}
               fps={x.meta.fps} compositionWidth={x.meta.width} compositionHeight={x.meta.height} style={{width: 54, aspectRatio: '9 / 16', borderRadius: 5}} />
-            <span><b>{String(i + 1).padStart(2, '0')} · {x.meta.title}</b><small>{x.meta.reference ? `Reel ${x.meta.reference.reel}, ${x.meta.reference.start.toFixed(2)}–${x.meta.reference.end.toFixed(2)} s` : `Athar reel · ${(x.meta.durationInFrames / x.meta.fps).toFixed(0)} s`}</small></span>
+            <span><b>{String(i + 1).padStart(2, '0')} · {x.meta.title}</b><small>{x.meta.reference ? `Reel ${x.meta.reference.reel}, ${x.meta.reference.start.toFixed(2)}–${x.meta.reference.end.toFixed(2)} s` : (x.meta.id === 'ReelSkill' ? 'Technique kit' : 'Athar reel') + ` · ${(x.meta.durationInFrames / x.meta.fps).toFixed(0)} s`}</small></span>
           </button>
         ))}
       </nav>
@@ -212,7 +212,7 @@ export const App: React.FC = () => {
               <label htmlFor={id}>{fd.label}</label>
               {fd.kind === 'textarea' ? <textarea id={id} rows={4} value={String(v)} onChange={(e) => set(fd.key, e.target.value)} />
                 : fd.kind === 'color' ? <span className="color"><input id={id} type="color" value={String(v)} onChange={(e) => set(fd.key, e.target.value)} /><code>{String(v)}</code></span>
-                : fd.kind === 'number' ? <input id={id} type="number" min={fd.min} max={fd.max} value={Number(v)} onChange={(e) => set(fd.key, Math.max(fd.min ?? 0, Math.min(fd.max ?? 999, +e.target.value || 0)))} />
+                : fd.kind === 'number' ? <input id={id} type="number" min={fd.min} max={fd.max} step={fd.step ?? 1} value={Number(v)} onChange={(e) => set(fd.key, Math.max(fd.min ?? 0, Math.min(fd.max ?? 999, +e.target.value || 0)))} />
                 : <input id={id} type="text" value={String(v)} onChange={(e) => set(fd.key, e.target.value)} />}
             </div>
           );

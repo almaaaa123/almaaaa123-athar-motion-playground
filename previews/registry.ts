@@ -9,13 +9,14 @@ import {Motion06, motion06Defaults, motion06Meta, motion06Looks} from '../compon
 import {Motion07, motion07Defaults, motion07Meta, motion07Looks} from '../components/Motion07';
 import {Motion08, motion08Defaults, motion08Meta, motion08Looks} from '../components/Motion08';
 import {Ramadan01, ramadan01Defaults, ramadan01Meta, ramadan01Looks} from '../components/Ramadan01';
+import {ReelSkill, reelSkillDefaults, reelSkillMeta, reelSkillLooks} from '../components/ReelSkill';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
 export {LOOKS};
 export type {LookId};
 
-export type Field = {key: string; label: string; kind: 'text' | 'textarea' | 'color' | 'number'; min?: number; max?: number};
+export type Field = {key: string; label: string; kind: 'text' | 'textarea' | 'color' | 'number'; min?: number; max?: number; step?: number};
 
 export type Entry = {
   meta: {id: string; title: string; durationInFrames: number; fps: number; width: number; height: number;
@@ -151,6 +152,21 @@ export const MOTIONS: Entry[] = [
       {key: 'bubbleTo', label: 'Bubble after', kind: 'text'},
       {key: 'keyword', label: 'Comment keyword', kind: 'text'},
       {key: 'brand', label: 'Brand line', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: reelSkillMeta, component: ReelSkill, defaults: reelSkillDefaults, looks: reelSkillLooks, onlyLooks: ['athar-night'],
+    technique: 'Reel skill: twelve finishing techniques, 3 s each, all reusable from components/shared/reelSkill.tsx: easing, motion blur, pullback, parallax, match cut, track matte, wipe, glitch (exercise demo reels only), mask reveal, split text, grain and glow (sound effects off until a reel asks).',
+    fields: [
+      {key: 'matteWord', label: '06 Track matte word', kind: 'text'},
+      {key: 'exerciseA', label: '08 Glitch: exercise before', kind: 'text'},
+      {key: 'exerciseB', label: '08 Glitch: exercise after', kind: 'text'},
+      {key: 'revealA', label: '09 Mask reveal: first word', kind: 'text'},
+      {key: 'revealB', label: '09 Mask reveal: gold word', kind: 'text'},
+      {key: 'splitLine', label: '10 Split text line', kind: 'text'},
+      {key: 'stops', label: '12 Glow: three pills', kind: 'text'},
+      {key: 'grain', label: '11 Grain strength', kind: 'number', min: 0, max: 0.2, step: 0.01},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
