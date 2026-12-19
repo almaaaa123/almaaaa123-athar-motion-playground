@@ -51,7 +51,11 @@ export const FONT3 = {
 // ---- Reel skill 18: Arabic (āyah / duʿāʾ word-by-word gloss) ----
 // The render machine has no Arabic system font, so Amiri (a Quranic naskh) is always loaded through Google Fonts.
 import {loadFont as amiri} from '@remotion/google-fonts/Amiri';
+import {loadFont as arefRuqaa} from '@remotion/google-fonts/ArefRuqaa';
 
 export const FONT_AR = {
+  // Quran and duʿāʾ with full harakāt (naskh)
   amiri: amiri('normal', {weights: ['400', '700'], subsets: ['arabic']}).fontFamily,
+  // Arabic titles and single accent words, e.g. أثر (ruqʿa, chosen by Alma 2026-12-19)
+  title: arefRuqaa('normal', {weights: ['400', '700'], subsets: ['arabic']}).fontFamily,
 };
