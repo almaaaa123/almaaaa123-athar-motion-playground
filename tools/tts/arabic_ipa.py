@@ -40,6 +40,7 @@ IPA = {
     'quran': 'kʊrˈɑːɑn',  # Alma's recording 2026-12-18: qu-RAA-an, a clear short u and a long aa (she picked B)
     'dhuhr': 'ðˈʊhʊɹ',  # Alma's recording 2026-12-18: DHU-hur, dh as in "this", English r (she picked A after hearing the reel)
     'niyyah': 'nˈijjɑh',
+    'istighfar': 'ɪstɪɣfˈɑːr',  # Finger01 (2026-12-19): is-tigh-FAAR, Arabic gh (ɣ); check clips A/B/C sent to Alma, A until she picks
     'deen': 'dˈiːn',
     'kinesiologist': 'kɪnˌiːsiˈɑːləʤɪst',
     # researchers' names (Procrast01, 2026-12-18): check clip sent to Alma, version A until she picks
@@ -82,7 +83,7 @@ def to_phonemes(text: str, phonemize, only=None) -> str:
 
 # Words with no English spelling that the voice says right: these go to the engine as IPA,
 # even in reels that otherwise send phonetic spellings ("Dhuhur" reads "dyoo-her"; "Qur-aan" reads "kwer-aan").
-IPA_OVER_SPELL = ('quran', 'dhuhr', 'sirois', 'pychyl')
+IPA_OVER_SPELL = ('quran', 'dhuhr', 'sirois', 'pychyl', 'dhikr', 'istighfar')
 
 
 def tts_phonemes(text: str, phonemize) -> str:

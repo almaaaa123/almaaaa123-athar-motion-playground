@@ -59,3 +59,16 @@ export const FONT_AR = {
   // Arabic titles and single accent words, e.g. أثر (ruqʿa, chosen by Alma 2026-12-19)
   title: arefRuqaa('normal', {weights: ['400', '700'], subsets: ['arabic']}).fontFamily,
 };
+
+import {continueRender, delayRender} from 'remotion';
+/**
+ * Gives a Latin caption font the Arabic glyphs it lacks (e.g. ﷺ inside an English caption): adds Amiri Bold's Arabic
+ * file to `family` for the Arabic code points only, so the rest of the caption keeps its own font. The render waits for it.
+ */
+export const addArabicGlyphs = (family: string) => {
+  if (typeof document === 'undefined' || typeof FontFace === 'undefined') return;
+  const h = delayRender(`Arabic glyphs for ${family}`);
+  const face = new FontFace(family, 'url(https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2) format("woff2")',
+    {unicodeRange: 'U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC', weight: '100 900'});
+  face.load().then((f) => { document.fonts.add(f); continueRender(h); }).catch(() => continueRender(h));
+};

@@ -12,6 +12,7 @@ import {Ramadan01, ramadan01Defaults, ramadan01Meta, ramadan01Looks} from '../co
 import {ReelSkill, reelSkillDefaults, reelSkillMeta, reelSkillLooks} from '../components/ReelSkill';
 import {Habit01, habit01Defaults, habit01Meta, habit01Looks} from '../components/Habit01';
 import {Procrast01, procrast01Defaults, procrast01Meta, procrast01Looks} from '../components/Procrast01';
+import {Finger01, finger01Defaults, finger01Meta, finger01Looks} from '../components/Finger01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -203,6 +204,20 @@ export const MOTIONS: Entry[] = [
       {key: 'steps', label: 'Three step cards (comma separated)', kind: 'text'},
       {key: 'source1', label: 'Source 1', kind: 'text'},
       {key: 'source2', label: 'Source 2', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: finger01Meta, component: Finger01, defaults: finger01Defaults, looks: finger01Looks, onlyLooks: ['athar-night'],
+    technique: 'Formula A with a self-test, for Muslim women: one continuous glowing line-art hand, no cuts. Opens close on a thumb–index touch and pulls back; a scanner ring around the brain (Karni 1995); the demo the viewer does along (forward, back, eyes closed with the frame dimmed to the hand); the brain lights FEEL, MOVE, ORDER, then COUNT with a link from the finger area and numbers over the fingertips (Andres 2007). The turn: the hand counts istighfar across the finger joints with a counter and أستغفر الله in Aref Ruqaa; the hadith references; وَاعْقِدْنَ بِالْأَنَامِلِ word by word; the fingertips light one by one on "witnesses". One CTA, the title last, and the loop closes on the first frame\'s touch. Alma\'s ElevenLabs "Lauren" voice-over.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'istighfar', label: 'Arabic title (Aref Ruqaa)', kind: 'text'},
+      {key: 'title', label: 'Title that arrives last', kind: 'text'},
+      {key: 'source1', label: 'Source 1', kind: 'text'},
+      {key: 'source2', label: 'Source 2', kind: 'text'},
+      {key: 'hadith1', label: 'Hadith reference 1', kind: 'text'},
+      {key: 'hadith2', label: 'Hadith reference 2', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },

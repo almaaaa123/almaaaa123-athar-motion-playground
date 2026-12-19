@@ -82,7 +82,14 @@ def process(vo_dir, mp3, n, pause_for, detect_d=0.3, hold=2.0, end_sec=None):
     gaps = list(pauses)
     for _ in range(4):
         starts, ends = build(gaps)
-        got = [e - s for s, e in silences(fin)][:n - 1]
+        # measure each pause where it is meant to be (after sentence i), so a long comma pause inside a sentence
+        # ("The Prophet, peace be upon him") is never taken for a sentence break
+        fs = silences(fin)
+        def gap_at(i):
+            hit = [(s, e) for s, e in fs if abs(s - ends[i]) <= 0.15 and abs(e - starts[i + 1]) <= 0.15]
+            return hit[0][1] - hit[0][0] if hit else None
+        got = [gap_at(i) for i in range(n - 1)]
+        if any(g is None for g in got): got = []
         miss = [g - want for g, want in zip(got, pauses)]
         if len(got) == n - 1 and all(abs(m) <= 0.012 for m in miss): break
         gaps = [max(0.05, g - m) if abs(m) > 0.012 else g for g, m in zip(gaps, miss)]

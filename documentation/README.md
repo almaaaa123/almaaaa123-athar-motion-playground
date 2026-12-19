@@ -13,6 +13,7 @@
 | [Ramadan01.md](Ramadan01.md) | Our first Athar reel: the Ramadan teaser built from Motions 05–08 |
 | [Habit01.md](Habit01.md) | Athar reel: one circle a day (show up small, never miss twice), 65.7 s with voice-over |
 | [Procrast01.md](Procrast01.md) | Explainer for everyone: the box that follows you (why we procrastinate, three steps out), 56.8 s, built to the hook → open loop → discovery → value → payoff timeline |
+| [Finger01.md](Finger01.md) | Formula A with a self-test, for Muslim women: a finger exercise, the brain science, and counting istighfar on the fingertips ("your fingertips are witnesses"), 53.9 s, ElevenLabs "Lauren" voice |
 | [arabic-fonts.md](arabic-fonts.md) | Arabic font sheet: 20 free-for-commercial-use fonts and how each handles vowel marks |
 | [ReelSkill.md](ReelSkill.md) | Reel skill: twelve finishing techniques and nine storytelling moves as a reusable kit, with a 63 s demo |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |
