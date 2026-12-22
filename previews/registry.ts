@@ -13,6 +13,7 @@ import {ReelSkill, reelSkillDefaults, reelSkillMeta, reelSkillLooks} from '../co
 import {Habit01, habit01Defaults, habit01Meta, habit01Looks} from '../components/Habit01';
 import {Procrast01, procrast01Defaults, procrast01Meta, procrast01Looks} from '../components/Procrast01';
 import {Finger01, finger01Defaults, finger01Meta, finger01Looks} from '../components/Finger01';
+import {Sujood01, sujood01Defaults, sujood01Meta, sujood01Looks} from '../components/Sujood01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -218,6 +219,19 @@ export const MOTIONS: Entry[] = [
       {key: 'source2', label: 'Source 2', kind: 'text'},
       {key: 'hadith1', label: 'Hadith reference 1', kind: 'text'},
       {key: 'hadith2', label: 'Hadith reference 2', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: sujood01Meta, component: Sujood01, defaults: sujood01Defaults, looks: sujood01Looks, onlyLooks: ['athar-night'],
+    technique: 'Formula A with a self-test, for Muslim women: one faceless line-art figure that morphs between poses (chair, sujood, a rounded-back self-test), with the spine drawn inside the back and a stiff spot that turns amber on "stiff" and gold again on "broken". The map: 17 rak\'ahs prayer by prayer, each dot splitting into two sujood, = 34. The camera dives into the stiff spot and opens on one disc between two vertebrae: vessels stop at the end plate (Urban & Roberts 2003), pressure pushes the fluid out, release draws it back in (Adams & Hutton 1983), then the disc turns into a sponge. Neck, back, hips, knees and ankles light in sujood; the viewer rounds her back with the figure; ثُمَّ اسْجُدْ حَتَّى تَطْمَئِنَّ سَاجِدًا word by word; one slow breath ring; seated prayer still counts; 34 dots ring the figure. One CTA, the title last, and the loop closes on the first frame\'s pose. Alma\'s ElevenLabs "Lauren" voice-over.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'title', label: 'Title that arrives last', kind: 'text'},
+      {key: 'source1', label: 'Source 1 (the disc)', kind: 'text'},
+      {key: 'source2', label: 'Source 2 (pressure and release)', kind: 'text'},
+      {key: 'hadith1', label: 'Hadith reference (sujood at rest)', kind: 'text'},
+      {key: 'hadith2', label: 'Hadith reference (praying seated)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
