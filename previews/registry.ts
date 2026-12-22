@@ -14,6 +14,7 @@ import {Habit01, habit01Defaults, habit01Meta, habit01Looks} from '../components
 import {Procrast01, procrast01Defaults, procrast01Meta, procrast01Looks} from '../components/Procrast01';
 import {Finger01, finger01Defaults, finger01Meta, finger01Looks} from '../components/Finger01';
 import {Sujood01, sujood01Defaults, sujood01Meta, sujood01Looks} from '../components/Sujood01';
+import {Squat01, squat01Defaults, squat01Meta, squat01Looks} from '../components/Squat01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -232,6 +233,17 @@ export const MOTIONS: Entry[] = [
       {key: 'source2', label: 'Source 2 (pressure and release)', kind: 'text'},
       {key: 'hadith1', label: 'Hadith reference (sujood at rest)', kind: 'text'},
       {key: 'hadith2', label: 'Hadith reference (praying seated)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: squat01Meta, component: Squat01, defaults: squat01Defaults, looks: squat01Looks, onlyLooks: ['athar-night'],
+    technique: 'Formula A with a self-test and an exercise demo, for everyone: the shared line-art figure. Hook: at AGE 70 she pushes on her knees and can\'t get up (a tremble, strain marks), then a glitch REWIND rolls the years back and she stands up easily, with a TODAY → 70 line. The chair squat; thighs and hips light; sugar flows from a meal into the legs and fills THE SUGAR SINK (DeFronzo 1981); sitting leaves it IDLE while a blood-sugar gauge rises. The study: an 8-hour day with a half-squat break every 30 minutes, then the after-meal curve coming down (Dempsey 2016). Exercise scenes bring in the host: five sit-to-stands with a counter, a START line, × 10 with a DOWN 1·2·3 UP beat, three still counts with a table. Payoff fills the age line; one CTA, the title last, and she sits as on the first frame. Alma\'s ElevenLabs "Lauren" voice-over, sped up 12%.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'title', label: 'Title that arrives last', kind: 'text'},
+      {key: 'source1', label: 'Source 1 (muscle takes in the sugar)', kind: 'text'},
+      {key: 'source2', label: 'Source 2 (the squat-break study)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
