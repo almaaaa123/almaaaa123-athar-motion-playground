@@ -15,6 +15,7 @@ import {Procrast01, procrast01Defaults, procrast01Meta, procrast01Looks} from '.
 import {Finger01, finger01Defaults, finger01Meta, finger01Looks} from '../components/Finger01';
 import {Sujood01, sujood01Defaults, sujood01Meta, sujood01Looks} from '../components/Sujood01';
 import {Squat01, squat01Defaults, squat01Meta, squat01Looks} from '../components/Squat01';
+import {Glut01, glut01Defaults, glut01Meta, glut01Looks} from '../components/Glut01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -244,6 +245,19 @@ export const MOTIONS: Entry[] = [
       {key: 'title', label: 'Title that arrives last', kind: 'text'},
       {key: 'source1', label: 'Source 1 (muscle takes in the sugar)', kind: 'text'},
       {key: 'source2', label: 'Source 2 (the squat-break study)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: glut01Meta, component: Glut01, defaults: glut01Defaults, looks: glut01Looks, onlyLooks: ['athar-night'],
+    technique: 'Formula A with a self-test, made to be saved: one continuous zoom through four levels, each growing out of the last. Hook: a single door in the thigh of the line-art figure opens when she moves. Zoom 1: the thigh from the front, the four quadriceps numbered and named (vastus intermedius dashed, deep). Zoom 2: a bundle with its fibres drawn out, one fibre beside one hair. Zoom 3: one fibre with seven GLUT4 doors on its surface; glucose hexagons bump off the wall while the doors wait inside the cell, the fibre squeezes, the doors rise and open, the sugar flows in WITHOUT WAITING FOR INSULIN, FOR HOURS AFTER (Richter & Hargreaves 2013). Zoom out: doors light across the whole body, ⅓ OF YOUR BODY WEIGHT IS MUSCLE (Janssen 2000). The host in the exercise scenes: a 5-second squeeze with the doors opening and signal rings; a save card OPEN THE DOORS with three ticks (Buffey 2022 for the walk). Payoff, a Save CTA, the title last, and the loop closes on the first frame\'s single door. Alma\'s ElevenLabs "Lauren" voice-over, sped up 12%.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'title', label: 'Title that arrives last', kind: 'text'},
+      {key: 'moves', label: 'Save card: three moves (comma separated)', kind: 'text'},
+      {key: 'source1', label: 'Source 1 (GLUT4)', kind: 'text'},
+      {key: 'source2', label: 'Source 2 (muscle mass)', kind: 'text'},
+      {key: 'source3', label: 'Source 3 (walking after meals)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },

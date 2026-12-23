@@ -36,7 +36,7 @@ export const backCurve = (p: Pose) => {
 };
 export const LUMBAR = 0.84; // where on the back (neck 0 → hip 1) the stiff spot sits
 
-export type Marks = {glow: number; glowColor: string; pulse?: number; joints?: number[]; thigh?: number; thighColor?: string; tableX?: number; table?: number};
+export type Marks = {glow: number; glowColor: string; pulse?: number; joints?: number[]; thigh?: number; thighColor?: string; tableX?: number; table?: number; bare?: boolean};
 export const Figure: React.FC<{x: number; y: number; s: number; p: Pose; m: Marks; gold: string; o?: number}> = ({x, y, s, p, m, gold, o = 1}) => {
   if (o <= 0) return null;
   const back = backCurve(p);
@@ -47,13 +47,13 @@ export const Figure: React.FC<{x: number; y: number; s: number; p: Pose; m: Mark
   const jointPts = [back.at(0.04), back.at(0.5), p.hip, p.knee, p.ankle]; // neck, back, hips, knees, ankles
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-      {p.chair > 0.01 && <g opacity={p.chair} stroke="#6f9c88" strokeWidth={5} strokeLinecap="round" fill="none">
+      {!m.bare && p.chair > 0.01 && <g opacity={p.chair} stroke="#6f9c88" strokeWidth={5} strokeLinecap="round" fill="none">
         <path d="M-24 -104 L84 -104 M-14 -104 L-14 0 M74 -104 L74 0 M84 -104 L96 -300" />
       </g>}
       {(m.table ?? 0) > 0 && <g opacity={m.table} stroke="#6f9c88" strokeWidth={5} strokeLinecap="round" fill="none">
         <path d={`M${(m.tableX ?? -200) - 70} -236 L${(m.tableX ?? -200) + 70} -236 M${(m.tableX ?? -200) - 58} -236 L${(m.tableX ?? -200) - 58} 0 M${(m.tableX ?? -200) + 58} -236 L${(m.tableX ?? -200) + 58} 0`} />
       </g>}
-      {p.chair < 0.99 && <rect x={-215} y={-2} width={330} height={8} rx={4} fill={gold} opacity={0.35 * (1 - p.chair)} />}
+      {!m.bare && p.chair < 0.99 && <rect x={-215} y={-2} width={330} height={8} rx={4} fill={gold} opacity={0.35 * (1 - p.chair)} />}
       <g style={{filter: 'drop-shadow(0 0 6px rgba(220,255,240,0.5))'}}>
         {/* one silhouette: every outline first, then every fill, so the joins melt together */}
         {limbs.map(([a, b, w], i) => seg(a, b, w + 7, INK, `o${i}`))}
