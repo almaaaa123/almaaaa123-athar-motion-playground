@@ -17,6 +17,7 @@ import {Sujood01, sujood01Defaults, sujood01Meta, sujood01Looks} from '../compon
 import {Squat01, squat01Defaults, squat01Meta, squat01Looks} from '../components/Squat01';
 import {Glut01, glut01Defaults, glut01Meta, glut01Looks} from '../components/Glut01';
 import {Reserve01, reserve01Defaults, reserve01Meta, reserve01Looks} from '../components/Reserve01';
+import {Moon01, moon01Defaults, moon01Meta, moon01Looks} from '../components/Moon01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -270,6 +271,17 @@ export const MOTIONS: Entry[] = [
       {key: 'source1', label: 'Source 1 (muscle loss)', kind: 'text'},
       {key: 'source2', label: 'Source 2 (protein reserve)', kind: 'text'},
       {key: 'source3', label: 'Source 3 (the study)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: moon01Meta, component: Moon01, defaults: moon01Defaults, looks: moon01Looks, onlyLooks: ['athar-night'],
+    technique: 'An app reel with no voice and no music: on-screen text carries the story, one card per beat, and every beat has a sound made in code (tools/sfx/moon01.py writes both the sounds and the timing the scenes animate on). Hook: a giant gold 11 and a crescent stepping back. Two February pages, the circle hopping back day by day. The sun\'s orbit counting 365, twelve moons lighting to 354, the 11-day gap glowing. A seasons wheel the crescent walks backwards through in 33 years. 2030: twelve month tiles, January and December light up, ×2. Then the turn for women: period days missed in Ramadan fly into a "to make up" tray while the next Ramadan slides 11 days closer. Athar\'s Ramadan mode (cycle ring, fasts to make up). Comment RAMADAN typed and sent; it loops.',
+    fields: [
+      {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'sourceDates', label: 'Source (dates)', kind: 'text'},
+      {key: 'source2030', label: 'Source (2030)', kind: 'text'},
+      {key: 'sourceQada', label: 'Source (making up fasts)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },

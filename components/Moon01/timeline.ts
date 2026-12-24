@@ -1,0 +1,4 @@
+// Written by tools/sfx/moon01.py: edit the timing there, then run it again.
+export const TOTAL = 1275;
+export const START = {"hook": 0, "cal": 90, "sun": 195, "moon": 285, "gap": 390, "seasons": 480, "y2030": 600, "women": 735, "qada": 810, "closer": 945, "app": 1035, "cta": 1170} as const;
+export const EV = {"hook.land": 6, "hook.every": 42, "hook.step": 58, "cal.in": 92, "cal.hop0": 128, "cal.pill": 164, "sun.in": 195, "sun.count0": 209, "sun.count1": 253, "moon.in": 285, "moon.lit0": 299, "moon.count1": 349, "gap.glow": 400, "gap.step": 442, "seasons.in": 480, "seasons.go": 502, "seasons.end": 584, "y2030.land": 604, "y2030.tiles": 622, "y2030.jan": 658, "y2030.dec": 680, "y2030.x2": 700, "women.in": 735, "qada.fill0": 822, "qada.miss": 886, "qada.move": 906, "closer.in": 945, "closer.slide0": 975, "closer.slide1": 1017, "app.in": 1035, "app.ring": 1057, "app.count": 1093, "app.next": 1119, "cta.in": 1170, "cta.type0": 1194, "cta.send": 1236} as const;
