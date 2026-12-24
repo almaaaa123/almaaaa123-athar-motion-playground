@@ -11,10 +11,10 @@ export type Joints = {lean: number; spine: number; neck: number; turn: number; L
 export const STAND_J: Joints = {lean: 0, spine: 0, neck: 0, turn: 0,
   L: {hip: 0, knee: 0, ankle: 0, sh: 3, shOut: 9, elbow: 10}, R: {hip: 0, knee: 0, ankle: 0, sh: 3, shOut: 9, elbow: 10}};
 
-export type Look = {body: string; joint: string; glow: string; glass?: boolean; rough?: number;
+export type Look = {body: string; joint: string; glow: string; muscle?: string; glass?: boolean; rough?: number;
   outfit?: {tunic: string; khimar: string; trousers: string; trim: string}};
 export const LOOKS3D: Record<string, Look> = {
-  pearl: {body: '#efe7da', joint: '#d9c9ae', glow: '#ffb84d', rough: 0.5},
+  pearl: {body: '#efe7da', joint: '#d9c9ae', glow: '#ff3b2a', muscle: '#a8201a', rough: 0.5},
   modest: {body: '#efe2cf', joint: '#d9c9ae', glow: '#ffb84d', rough: 0.6, outfit: {tunic: '#0f5a43', khimar: '#efe2cf', trousers: '#0b4232', trim: '#e8bf68'}},
   glass: {body: '#6fdcb5', joint: '#e8bf68', glow: '#ffc65c', glass: true},
 };
@@ -34,7 +34,8 @@ const M: React.FC<{c: string; k: Look; glow?: number; side?: THREE.Side}> = ({c,
   k.glass
     ? <meshStandardMaterial color={c} transparent opacity={0.34 + 0.3 * glow} roughness={0.2} metalness={0.1} emissive={glow > 0.02 ? k.glow : c}
       emissiveIntensity={glow > 0.02 ? 1.5 * glow : 0.22} depthWrite={false} side={side} />
-    : <meshStandardMaterial color={c} roughness={k.rough ?? 0.6} metalness={0.03} emissive={k.glow} emissiveIntensity={1.1 * glow} side={side} />;
+    : <meshStandardMaterial color={glow > 0.01 ? new THREE.Color(c).lerp(new THREE.Color(k.muscle ?? k.glow), Math.min(1, glow * 1.1)) : c}
+      roughness={k.rough ?? 0.6} metalness={0.03} emissive={k.glow} emissiveIntensity={0.28 * glow} side={side} />;
 
 const lathe = (prof: [number, number][], seg = 40) => new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(Math.max(0.0005, r), y)), seg);
 
