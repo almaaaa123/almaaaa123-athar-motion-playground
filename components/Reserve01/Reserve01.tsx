@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {clamp, EASE, pop, prog} from '../shared/anim';
@@ -10,6 +10,8 @@ import {stageFor, Stage} from '../shared/paths';
 import {Grain, NightSky} from '../shared/reelSkill';
 import {Reserve01Props} from './config';
 import {VO_DURATION, VO_LINES, VO_SENT} from './vo';
+import thighImg from './img/thigh-section.jpg';
+import fibreImg from './img/muscle-fibre.jpg';
 import voiceOver from './reserve01-vo.mp3';
 
 const S = (i: number) => VO_SENT[i].s;
@@ -234,25 +236,24 @@ export const Reserve01: React.FC<Reserve01Props> = (p) => {
       {/* ================= the zoom: red muscle, amino acids ================= */}
       {scene === 'zoom' && (() => {
         const fibreT = prog(f, W(5, 5) - 6, 14, EASE.inOut);
-        const csS = interpolate(f, [ZOOM, ZOOM + 14], [0.4, 1.15], {...clamp, easing: EASE.out}) * (1 + 3 * fibreT);
+        const csS = interpolate(f, [ZOOM, W(5, 5)], [1.12, 1.02], {...clamp, easing: EASE.out}) * (1 + 0.9 * fibreT);
+        const fbS = interpolate(f, [W(5, 5) - 6, S(6)], [1.18, 1.0], {...clamp, easing: EASE.out});
         const amino = prog(f, W(5, 9), 10);
         return <AbsoluteFill>
-          <svg width={720} height={1280} style={{position: 'absolute'}}>
-            <g opacity={(1 - fibreT) * prog(f, ZOOM, 6)}><CrossSection cx={360} cy={680} s={csS} /></g>
-            {fibreT > 0 && <g opacity={fibreT}>
-              <defs><linearGradient id="fib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={RED_L} /><stop offset="0.5" stopColor={RED} /><stop offset="1" stopColor={RED_D} /></linearGradient></defs>
-              <rect x={40} y={560} width={640} height={240} rx={120} fill="url(#fib)" />
-              {Array.from({length: 30}, (_, i) => <rect key={i} x={70 + i * 20.5} y={572} width={7} height={216} rx={3} fill={RED_D} opacity={0.45} />)}
-              <ellipse cx={680 - 4} cy={680} rx={46} ry={120} fill="#c23a2f" stroke={CREAM} strokeWidth={3} />
-              {Array.from({length: 22}, (_, i) => {
-                const t = Math.max(0, (f - W(5, 9) - (i % 8) * 3) / 50), x = 110 + ((i * 97) % 520);
-                return <circle key={i} cx={x + 14 * Math.sin(i + f / 9)} cy={600 - t * (120 + (i % 5) * 30)} r={9} fill="#f2c45a" stroke="#fff3c4" strokeWidth={1.5}
-                  opacity={amino * Math.max(0, 1 - t * 0.6)} style={{filter: 'drop-shadow(0 0 6px #f2c45a)'}} />;
-              })}
-            </g>}
-          </svg>
-          <Pill st={st} text="THIGH MUSCLE" x={360} y={430} o={win(ZOOM + 2, W(5, 5) - 4)} color={RED_L} />
-          <Pill st={st} text="ONE FIBRE" x={360} y={860} o={win(W(5, 5) + 4, S(6))} color={RED_L} />
+          <Img src={thighImg} style={{position: 'absolute', width: 720, height: 1280, opacity: (1 - fibreT) * prog(f, ZOOM, 6),
+            transform: `scale(${csS})`, transformOrigin: '50% 49%'}} />
+          {fibreT > 0 && <Img src={fibreImg} style={{position: 'absolute', width: 720, height: 1280, opacity: fibreT,
+            transform: `scale(${fbS})`, transformOrigin: '50% 56%'}} />}
+          <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(4,22,16,0.92) 0px, rgba(4,22,16,0.55) 250px, rgba(4,22,16,0) 360px, rgba(4,22,16,0) 960px, rgba(4,22,16,0.85) 1110px, rgba(4,22,16,0.95) 1280px)'}} />
+          {fibreT > 0 && <svg width={720} height={1280} style={{position: 'absolute'}}>
+            {Array.from({length: 22}, (_, i) => {
+              const t = Math.max(0, (f - W(5, 9) - (i % 8) * 3) / 50), x = 70 + ((i * 97) % 580);
+              return <circle key={i} cx={x + 14 * Math.sin(i + f / 9)} cy={545 - t * (120 + (i % 5) * 30)} r={9} fill="#f2c45a" stroke="#fff3c4" strokeWidth={1.5}
+                opacity={fibreT * amino * Math.max(0, 1 - t * 0.6)} style={{filter: 'drop-shadow(0 0 6px #f2c45a)'}} />;
+            })}
+          </svg>}
+          <Pill st={st} text="THIGH MUSCLE" x={360} y={990} o={win(ZOOM + 2, W(5, 5) - 4)} color={RED_L} />
+          <Pill st={st} text="ONE FIBRE" x={360} y={985} o={win(W(5, 5) + 4, S(6))} color={RED_L} />
           <Pill st={st} text="AMINO ACIDS" x={360} y={420} o={win(W(5, 9), S(6))} filled />
           <Source st={st} text={p.source2} o={win(ZOOM + 4, S(7))} />
         </AbsoluteFill>;

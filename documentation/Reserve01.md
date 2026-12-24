@@ -47,7 +47,9 @@ to come dim, *accent* words gold. A chunk is on screen only while its words are 
 - Hook: Pearl stands, her thighs red, a gold vault door on the thigh swings open: EMERGENCY FUND.
 - Ageing: AGE 30 → 60 while her limbs thin and the red fades; −3–8% MUSCLE / DECADE; MENOPAUSE ▸▸ FASTER.
 - Hospital: Pearl in a bed from the foot end, a monitor, DAY 1; the camera dives into her thigh (ZOOM IN).
-- Zoom: a red thigh cross-section → one red fibre; gold amino acids break off.
+- Zoom: photoreal images (AI-generated with vidIQ, our own prompts: emerald background, gold rim light) of a thigh
+  cross-section, then one muscle fibre; slow push-ins, a crossfade, and animated gold amino acids breaking off the fibre.
+  Top and bottom are darkened so the caption and source stay readable. Files: components/Reserve01/img/.
 - Blood: a vessel with red cells and gold amino acids; three targets light on their words: immune, healing, liver → sugar.
 - BANK → WITHDRAWAL: a red muscle-balance bar fills, then drains.
 - Two women: two Pearls in beds (thin and strong) with balance bars; the thin one runs out.
