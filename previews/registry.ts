@@ -21,6 +21,7 @@ import {Moon01, moon01Defaults, moon01Meta, moon01Looks} from '../components/Moo
 import {Moon02, moon02Defaults, moon02Meta, moon02Looks} from '../components/Moon02';
 import {Sell01, sell01Defaults, sell01Meta, sell01Looks} from '../components/Sell01';
 import {Sell02, sell02Defaults, sell02Meta, sell02Looks} from '../components/Sell02';
+import {Bone01, bone01Defaults, bone01Meta, bone01Looks} from '../components/Bone01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -313,6 +314,19 @@ export const MOTIONS: Entry[] = [
     technique: 'Open-loop sales reel, text and synthesised sounds only. Frame 0: a year ring of 12 months with the season arcs and the crescent on 8 Feb 2027, over "This Ramadan\'s date won\'t come back for 33 years." The reason lands next: the lunar year is 11 days shorter, and the crescent slips 11 days back (−11 DAYS). The crescent then walks the ring year by year (dates from the mean Hijri year, checked against Umm al-Qura) through autumn 2033, summer 2041 and spring 2050, and lands back in February 2060, which closes the loop. Short winter vs long summer fasts as two sun arcs; the real Athar home screen look with four rows ticking (workout, meal ideas, period-days corner, qada); every season checked; Comment RAMADAN; it loops.',
     fields: [
       {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: bone01Meta, component: Bone01, defaults: bone01Defaults, looks: bone01Looks, onlyLooks: ['athar-night'],
+    technique: 'Part 2 of "Your body, zoomed in", built on Reserve01\'s insights (half the viewers left before its zoom): the photoreal zoom is on screen from frame 0 (spongy bone, AI image) with a pulsing marrow glow, a ~10-year rebuild ring, and an open loop (one thing decides how strong). Photoreal bone cells: BREAKERS (the big cell in its pit) and BUILDERS (the row laying new bone). Pearl drops onto her heels and gold impact rings spread: IMPACT → BUILD HERE. A balance tips toward LOSE after 30. The bone image greys out as −20% counts up (5–7 years after menopause). One study, its page recreated: LIFTMOR (JBMR 2018), highlights on 30-minute twice-weekly training and +2.9% spine density. One move: heel drops (rise, hold, drop, ring), 50 a day in five sets of 10; easier: march on the spot. A series label stays on screen; ends on + Follow for Part 3 and loops to the bone. Alma\'s ElevenLabs "Siren" voice-over, sped up 12%.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*)', kind: 'textarea'},
+      {key: 'series', label: 'Series label', kind: 'text'},
+      {key: 'source1', label: 'Source 1 (bone turnover)', kind: 'text'},
+      {key: 'source2', label: 'Source 2 (menopause loss)', kind: 'text'},
+      {key: 'source3', label: 'Source 3 (the study)', kind: 'text'},
+      {key: 'safety', label: 'Safety line', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
