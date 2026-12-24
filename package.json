@@ -11,16 +11,20 @@
     "still": "remotion still remotion/index.ts"
   },
   "dependencies": {
+    "@react-three/fiber": "8.17.10",
     "@remotion/google-fonts": "^4.0.550",
     "@remotion/player": "^4.0.550",
+    "@remotion/three": "4.0.550",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.550"
+    "remotion": "^4.0.550",
+    "three": "0.171.0"
   },
   "devDependencies": {
     "@remotion/cli": "^4.0.550",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.171.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
