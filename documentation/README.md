@@ -21,6 +21,7 @@
 | [Moon01.md](Moon01.md) | Athar app reel for Ramadan: why Ramadan moves 11 days a year, and what it means for women (making up period days before the next Ramadan). No voice, no music: text cards and sounds made in code. 42.5 s |
 | [Moon02.md](Moon02.md) | v2 of Moon01 cut for retention: the qada hook on screen from frame 0, a 2030 open loop, sun vs moon as one race, and a period-shift study (11% → 30% irregular cycles in Ramadan). 35.5 s |
 | [Sell01.md](Sell01.md) | Athar app sales reel built on Cashvertising lessons: benefit headline at frame 0, a 3:40 am mental movie, the real app Cycle screen (workout, meal ideas, period-days corner, qada), 0 guilt, Eid end result, Comment RAMADAN. 21.5 s |
+| [Sell02.md](Sell02.md) | Open-loop app sales reel: "This Ramadan's date won't come back for 33 years", the lunar year is 11 days shorter, the crescent walks every season back to Feb 2060, then the app and Comment RAMADAN. 24.7 s |
 | [arabic-fonts.md](arabic-fonts.md) | Arabic font sheet: 20 free-for-commercial-use fonts and how each handles vowel marks |
 | [ReelSkill.md](ReelSkill.md) | Reel skill: twelve finishing techniques and nine storytelling moves as a reusable kit, with a 63 s demo |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |

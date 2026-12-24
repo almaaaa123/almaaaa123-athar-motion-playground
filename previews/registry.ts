@@ -20,6 +20,7 @@ import {Reserve01, reserve01Defaults, reserve01Meta, reserve01Looks} from '../co
 import {Moon01, moon01Defaults, moon01Meta, moon01Looks} from '../components/Moon01';
 import {Moon02, moon02Defaults, moon02Meta, moon02Looks} from '../components/Moon02';
 import {Sell01, sell01Defaults, sell01Meta, sell01Looks} from '../components/Sell01';
+import {Sell02, sell02Defaults, sell02Meta, sell02Looks} from '../components/Sell02';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -302,6 +303,14 @@ export const MOTIONS: Entry[] = [
   {
     meta: sell01Meta, component: Sell01, defaults: sell01Defaults, looks: sell01Looks, onlyLooks: ['athar-night'],
     technique: 'Sales reel built on Cashvertising lessons, text and synthesised sounds only. Biggest benefit as the headline, on screen at frame 0 (plan Ramadan around your cycle), over a cycle ring inside the 30 days of Ramadan. A mental movie: 3:40 am, suhoor done, a lock-screen notification says her period may start tomorrow. The product in use: Athar switches to period mode and three tiles slide in, each a benefit (meals for period days, workouts for this phase, every missed fast counted). Extreme specificity: 5 prayers · 30 days · 1 cycle · 0 guilt. The end result: Eid, the 30 days complete with period days marked and qada planned. One action: Comment RAMADAN; it loops.',
+    fields: [
+      {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: sell02Meta, component: Sell02, defaults: sell02Defaults, looks: sell02Looks, onlyLooks: ['athar-night'],
+    technique: 'Open-loop sales reel, text and synthesised sounds only. Frame 0: a year ring of 12 months with the season arcs and the crescent on 8 Feb 2027, over "This Ramadan\'s date won\'t come back for 33 years." The reason lands next: the lunar year is 11 days shorter, and the crescent slips 11 days back (−11 DAYS). The crescent then walks the ring year by year (dates from the mean Hijri year, checked against Umm al-Qura) through autumn 2033, summer 2041 and spring 2050, and lands back in February 2060, which closes the loop. Short winter vs long summer fasts as two sun arcs; the real Athar home screen look with four rows ticking (workout, meal ideas, period-days corner, qada); every season checked; Comment RAMADAN; it loops.',
     fields: [
       {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
       {key: 'accent', label: 'Gold', kind: 'color'},
