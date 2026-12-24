@@ -10,7 +10,7 @@ type Compare = 'off' | 'side' | 'wipe' | 'overlay';
 const hot = (window as any).claude?.hot;
 
 // Frame used for each sidebar thumbnail
-const THUMB = [60, 45, 140, 70, 300, 92, 50, 150, 560, 490, 760, 690, 1180, 1150, 460, 640, 1050, 620];
+const THUMB = [60, 45, 140, 70, 300, 92, 50, 150, 560, 490, 760, 690, 1180, 1150, 460, 640, 1050, 620, 0];
 
 export const App: React.FC = () => {
   const [sel, setSel] = useState(0);

@@ -18,6 +18,7 @@ import {Squat01, squat01Defaults, squat01Meta, squat01Looks} from '../components
 import {Glut01, glut01Defaults, glut01Meta, glut01Looks} from '../components/Glut01';
 import {Reserve01, reserve01Defaults, reserve01Meta, reserve01Looks} from '../components/Reserve01';
 import {Moon01, moon01Defaults, moon01Meta, moon01Looks} from '../components/Moon01';
+import {Moon02, moon02Defaults, moon02Meta, moon02Looks} from '../components/Moon02';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -281,6 +282,18 @@ export const MOTIONS: Entry[] = [
       {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
       {key: 'sourceDates', label: 'Source (dates)', kind: 'text'},
       {key: 'source2030', label: 'Source (2030)', kind: 'text'},
+      {key: 'sourceQada', label: 'Source (making up fasts)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: moon02Meta, component: Moon02, defaults: moon02Defaults, looks: moon02Looks, onlyLooks: ['athar-night'],
+    technique: 'v2 of Moon01, cut for retention: the personal hook is already on screen at frame 0 (your qada deadline gets 11 days shorter: six hollow make-up dots and the next Ramadan sliding 11 notches closer). An open loop ("in 2030, it gets strange") paid off mid-reel. Sun vs moon as one race: two bars count together, the moon stops at 354, the sun runs on to 365, the 11-day gap glows. Seasons wheel, faster. 2030 twice. New research beat: irregular cycles 11% before, 30% during, 16% after Ramadan (Yavangi 2013, small study). Period days fill the make-up tray, the deadline slides closer, Athar counts the days owed, Comment RAMADAN; it loops to frame 0. Text and synthesised sounds only.',
+    fields: [
+      {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
+      {key: 'sourceDates', label: 'Source (dates)', kind: 'text'},
+      {key: 'source2030', label: 'Source (2030)', kind: 'text'},
+      {key: 'sourceShift', label: 'Source (period shift)', kind: 'text'},
       {key: 'sourceQada', label: 'Source (making up fasts)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
