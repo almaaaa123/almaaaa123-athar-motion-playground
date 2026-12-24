@@ -19,6 +19,7 @@ import {Glut01, glut01Defaults, glut01Meta, glut01Looks} from '../components/Glu
 import {Reserve01, reserve01Defaults, reserve01Meta, reserve01Looks} from '../components/Reserve01';
 import {Moon01, moon01Defaults, moon01Meta, moon01Looks} from '../components/Moon01';
 import {Moon02, moon02Defaults, moon02Meta, moon02Looks} from '../components/Moon02';
+import {Sell01, sell01Defaults, sell01Meta, sell01Looks} from '../components/Sell01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -295,6 +296,14 @@ export const MOTIONS: Entry[] = [
       {key: 'source2030', label: 'Source (2030)', kind: 'text'},
       {key: 'sourceShift', label: 'Source (period shift)', kind: 'text'},
       {key: 'sourceQada', label: 'Source (making up fasts)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: sell01Meta, component: Sell01, defaults: sell01Defaults, looks: sell01Looks, onlyLooks: ['athar-night'],
+    technique: 'Sales reel built on Cashvertising lessons, text and synthesised sounds only. Biggest benefit as the headline, on screen at frame 0 (plan Ramadan around your cycle), over a cycle ring inside the 30 days of Ramadan. A mental movie: 3:40 am, suhoor done, a lock-screen notification says her period may start tomorrow. The product in use: Athar switches to period mode and three tiles slide in, each a benefit (meals for period days, workouts for this phase, every missed fast counted). Extreme specificity: 5 prayers · 30 days · 1 cycle · 0 guilt. The end result: Eid, the 30 days complete with period days marked and qada planned. One action: Comment RAMADAN; it loops.',
+    fields: [
+      {key: 'cards', label: 'Text cards, one per line (*gold*, / = new line)', kind: 'textarea'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
