@@ -17,6 +17,7 @@
 | [Sujood01.md](Sujood01.md) | Formula A with a self-test, for Muslim women: why the lower back stiffens by Asr, the spinal discs that feed on movement, and the 34 sujood a day ("34 a day"), 74.9 s, ElevenLabs "Lauren" voice |
 | [Squat01.md](Squat01.md) | Formula A with a self-test and an exercise demo, for everyone: the chair squat and the legs as the body's sugar sink ("Seventy starts today"), 54.5 s, ElevenLabs "Lauren" voice sped up 12%, host in the exercise scenes |
 | [Glut01.md](Glut01.md) | Formula A with a self-test, for everyone, made to be saved: a zoom into the thigh muscle down to the GLUT4 doors that let sugar in when muscle moves ("The doors in your thigh"), 53.0 s, ElevenLabs "Lauren" voice sped up 12%, host in the exercise scenes |
+| [Reserve01.md](Reserve01.md) | Formula A for women, the first reel with Pearl (the 3D character) and boxed-word captions: muscle as your emergency fund, one study shown as its page (Fiatarone 1990), one move (the chair squat), 68.3 s, ElevenLabs "Lauren" voice sped up 12% |
 | [arabic-fonts.md](arabic-fonts.md) | Arabic font sheet: 20 free-for-commercial-use fonts and how each handles vowel marks |
 | [ReelSkill.md](ReelSkill.md) | Reel skill: twelve finishing techniques and nine storytelling moves as a reusable kit, with a 63 s demo |
 | [COMPARISON.md](COMPARISON.md) | Frame-by-frame reference vs recreation, with match status |

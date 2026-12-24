@@ -16,6 +16,7 @@ import {Finger01, finger01Defaults, finger01Meta, finger01Looks} from '../compon
 import {Sujood01, sujood01Defaults, sujood01Meta, sujood01Looks} from '../components/Sujood01';
 import {Squat01, squat01Defaults, squat01Meta, squat01Looks} from '../components/Squat01';
 import {Glut01, glut01Defaults, glut01Meta, glut01Looks} from '../components/Glut01';
+import {Reserve01, reserve01Defaults, reserve01Meta, reserve01Looks} from '../components/Reserve01';
 import {LookId, LOOKS} from '../components/shared/looks';
 
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
@@ -258,6 +259,17 @@ export const MOTIONS: Entry[] = [
       {key: 'source1', label: 'Source 1 (GLUT4)', kind: 'text'},
       {key: 'source2', label: 'Source 2 (muscle mass)', kind: 'text'},
       {key: 'source3', label: 'Source 3 (walking after meals)', kind: 'text'},
+      {key: 'accent', label: 'Gold', kind: 'color'},
+    ],
+  },
+  {
+    meta: reserve01Meta, component: Reserve01, defaults: reserve01Defaults, looks: reserve01Looks, onlyLooks: ['athar-night'],
+    technique: 'The first reel with Pearl, Athar\'s 3D character (three.js in Remotion): a faceless female mannequin posed joint by joint, her working muscles filling red. New caption style: big top words in short chunks, the spoken word boxed in gold. Hook: a gold vault door on her red thigh, EMERGENCY FUND. She ages 30 → 60 as her muscle thins (−3–8% / decade, menopause faster). Hard cut to a hospital bed, DAY 1; the camera dives into her thigh: a red cross-section, one fibre, gold amino acids breaking off and travelling through the blood to immune, healing and the liver. BANK → WITHDRAWAL. Two Pearls in beds with draining balance bars. NEVER TOO LATE. One study, its pages shown: a recreated JAMA 1990 title page with highlights sweeping across the real results (×2.7 strength, +9% thigh muscle, +48% walking speed). One move: the chair squat, side view, slow, rep counter, easier and harder versions. One CTA (send); it loops. Alma\'s ElevenLabs "Lauren" voice-over, sped up 12%.',
+    fields: [
+      {key: 'lines', label: 'Captions, one per line (*gold*)', kind: 'textarea'},
+      {key: 'source1', label: 'Source 1 (muscle loss)', kind: 'text'},
+      {key: 'source2', label: 'Source 2 (protein reserve)', kind: 'text'},
+      {key: 'source3', label: 'Source 3 (the study)', kind: 'text'},
       {key: 'accent', label: 'Gold', kind: 'color'},
     ],
   },
